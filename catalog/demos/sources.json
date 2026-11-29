@@ -1,0 +1,27 @@
+{
+  "typography-as-you-type": {
+    "repo": "smart-typography-plugin",
+    "commit": "d9eb05adaa91",
+    "bytes": 158054
+  },
+  "section-numbering": {
+    "repo": "section-numbering",
+    "commit": "8318e4abc287",
+    "bytes": 7740
+  },
+  "spreadsheet-to-table": {
+    "repo": "spreadsheet-to-table",
+    "commit": "8e798f4e9a75",
+    "bytes": 4781
+  },
+  "text-format": {
+    "repo": "text-format",
+    "commit": "d5c67f7958db",
+    "bytes": 120555
+  },
+  "folder-counts": {
+    "repo": "folder-counts",
+    "commit": "816d8dd12dce",
+    "bytes": 47817
+  }
+}

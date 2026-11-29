@@ -15,6 +15,7 @@ import { T, tr } from './i18n.mjs';
 import { pluginFacts, renderAlternative, renderAlternativesIndex } from './alternatives.mjs';
 import { wpFacts, wpApi, renderWpAlternative } from './wp-alternatives.mjs';
 import { taskFacts, renderTask, renderTasksIndex } from './tasks.mjs';
+import { hasDemo, renderDemo, demoUrl } from './demos.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SITE = 'https://perezamadorluisenrique-gif.github.io';
@@ -468,7 +469,8 @@ export function renderPage(prod, ctx, related, opts = {}) {
 <h1>${esc(prod.name)}</h1>
 <p class="lead">${en(esc(prod.tagline || prod.intro[0] || ''))}</p>
 <p class="actions">`;
-	if (prod.install) h += `<a class="btn" href="${esc(prod.install.url)}" rel="noopener">${esc(tr(lang, 'labels', prod.install.label))}</a>`;
+	if (hasDemo(prod.slug)) h += `<a class="btn" href="${lang === 'es' ? '/catalog/es/' : '/catalog/'}${prod.slug}/demo/">${lang === 'es' ? 'Pruébalo en el navegador' : 'Try it in your browser'}</a> `;
+	if (prod.install) h += `<a class="btn${hasDemo(prod.slug) ? ' alt' : ''}" href="${esc(prod.install.url)}" rel="noopener">${esc(tr(lang, 'labels', prod.install.label))}</a>`;
 	for (const l of prod.links.slice(0, 3)) h += ` <a class="btn alt" href="${esc(l.url)}" rel="noopener">${esc(tr(lang, 'labels', l.label))}</a>`;
 	h += `</p>\n`;
 	if (prod.media) {
@@ -704,6 +706,18 @@ export async function build({ out, local, products, directory, dirList, stats, a
 			fs.writeFileSync(path.join(dest, 'index.html'), renderPage(prod, ctx, related, { lang, prods: loaded, alts, tasks }));
 		}
 	});
+	// Live demos: committed bundles of each plugin's pure logic, one page per language.
+	const demoUrls = [];
+	fs.mkdirSync(path.join(root, 'demos'), { recursive: true });
+	for (const prod of loaded.filter((p) => hasDemo(p.slug))) {
+		fs.copyFileSync(path.join(HERE, 'demos', `${prod.slug}.js`), path.join(root, 'demos', `${prod.slug}.js`));
+		for (const lang of ['en', 'es']) {
+			const dest = path.join(root, lang === 'es' ? 'es' : '', prod.slug, 'demo');
+			fs.mkdirSync(dest, { recursive: true });
+			fs.writeFileSync(path.join(dest, 'index.html'), renderDemo(prod.slug, prod, lang));
+			demoUrls.push(demoUrl(prod.slug, lang));
+		}
+	}
 	fs.mkdirSync(path.join(root, 'es'), { recursive: true });
 	fs.writeFileSync(path.join(root, 'index.html'), renderIndex(loaded));
 	fs.writeFileSync(path.join(root, 'es', 'index.html'), renderIndex(loaded, 'es'));
@@ -737,7 +751,7 @@ export async function build({ out, local, products, directory, dirList, stats, a
 			}
 		}
 	}
-	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`];
+	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`];
 	fs.writeFileSync(path.join(out, 'sitemap.xml'), renderSitemap(urls, date));
 	fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 	log(`catalog: ${loaded.length} products, ${loaded.filter((p) => p.media && p.media.video).length} with video`);
