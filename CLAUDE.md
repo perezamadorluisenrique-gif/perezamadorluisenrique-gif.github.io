@@ -14,6 +14,7 @@ General rules: the owner's Claude project instructions. This file adds only what
 | Tests | `npm test` |
 | Serve | `npm start` (:8080) |
 | Catalog (one page per free product, sitemap, robots; reads each repo's README and manifest) | `node catalog/build.mjs --out /tmp/site [--local <dir with the clones>]` |
+| Live demos (bundles of five plugins' pure logic, committed; rebuild when a plugin's logic changes; needs `npx esbuild`) | `node catalog/demos/build.mjs --from <folder with the clones>` |
 | Inspector CLI (same checks, on a local folder or owner/repo; exit 1 on fail) | `node plugin-inspector/cli.js <folder\|owner/repo> [--json] [--offline]` |
 | Health badges (one shields.io JSON per directory plugin; ~1 min for 10,000; daily deploy runs it) | `node plugin-inspector/badges.js --out <dir> [--limit n]` |
 
@@ -28,6 +29,7 @@ General rules: the owner's Claude project instructions. This file adds only what
 - Video: `catalog/video/<slug>.mp4` (real Obsidian captures, committed) wins; else a README GIF becomes MP4; else the README's first image. Pro and prices never appear there.
 - The build validates every page (title, description, one h1, OG, alt, JSON-LD, canonical in the sitemap) and exits 1 on a problem.
 
+- Live demos: `/catalog/<slug>/demo/` (and `/es/`) for typography-as-you-type, section-numbering, spreadsheet-to-table, text-format and folder-counts. `catalog/demos/src/<slug>.ts` is the entry, `catalog/demos/<slug>.js` the committed bundle (header names the plugin commit, `sources.json` records it), `catalog/demos.mjs` the pages. Free features only, text in with `textContent`, no network calls; `test/demos.test.js` guards it. Update Radar is not demoed (needs live directory data).
 - Alternative pages: `catalog/alternatives.json` lists `{slug, ours, rival}`; `catalog/alternatives.mjs` renders `/catalog/alternatives/<slug>/` and `/catalog/es/alternativas/<slug>/` from the Obsidian directory files only (numbers and dates are never typed by hand; `test/alternatives.test.js` fails on any number outside the facts). Entries with `"kind": "wordpress"` (`catalog/wp-alternatives.mjs`) take their numbers from the wordpress.org plugin API instead (`test/alternatives.test.js` checks them too); their feature rows only restate what each plugin says in its own wordpress.org listing. Neutral tone; if the rival's author asks, remove their entry. Spanish pages translate the frame only, product text stays English (`lang="en"`).
 - Every product page also has `/catalog/es/<slug>/` and a "From the same author" block (`SAME_AUTHOR` in `catalog/build.mjs`).
 
