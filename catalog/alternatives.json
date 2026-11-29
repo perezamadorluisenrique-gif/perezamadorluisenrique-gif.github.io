@@ -23,7 +23,6 @@
   { "slug": "line-arrange", "ours": "line-editing-commands", "rival": "line-arrange" },
   { "slug": "remove-newlines", "ours": "line-editing-commands", "rival": "remove-newlines" },
   { "slug": "auto-note-mover", "ours": "note-mover-rules", "rival": "auto-note-mover" },
-  { "slug": "note-mover-shortcut", "ours": "note-mover-rules", "rival": "note-mover-shortcut" },
   { "slug": "obsidian-link-embed", "ours": "url-cards", "rival": "obsidian-link-embed" },
   { "slug": "obsidian-vimrc-support", "ours": "vim-config", "rival": "obsidian-vimrc-support" },
   { "slug": "mini-vimrc", "ours": "vim-config", "rival": "mini-vimrc" },
