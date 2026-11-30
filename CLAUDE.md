@@ -16,6 +16,7 @@ General rules: the owner's Claude project instructions. This file adds only what
 | Catalog (one page per free product, sitemap, robots; reads each repo's README and manifest) | `node catalog/build.mjs --out /tmp/site [--local <dir with the clones>]` |
 | Live demos (bundles of five plugins' pure logic, committed; rebuild when a plugin's logic changes; needs `npx esbuild`) | `node catalog/demos/build.mjs --from <folder with the clones>` |
 | Inspector CLI (same checks, on a local folder or owner/repo; exit 1 on fail) | `node plugin-inspector/cli.js <folder\|owner/repo> [--json] [--offline]` |
+| Static plugin pages (top 500 of the directory at `/plugin-inspector/p/<id>/`, index, `p/sitemap.xml`, a `Sitemap:` line added to `robots.txt`; run after `catalog/build.mjs` in the same `_site`; validates every page and exits 1 on a problem; facts only, never "safe/unsafe") | `node plugin-inspector/pages.mjs --out /tmp/site [--limit n]` |
 | Health badges (one shields.io JSON per directory plugin; ~1 min for 10,000; daily deploy runs it) | `node plugin-inspector/badges.js --out <dir> [--limit n]` |
 
 ## Rules
