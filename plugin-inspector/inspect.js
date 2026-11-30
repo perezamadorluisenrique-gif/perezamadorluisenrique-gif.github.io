@@ -205,6 +205,68 @@
       encodeURIComponent(healthBadgeUrl(id)) + '"></a>';
   }
 
+  // ---- Static pages (pages.mjs): facts only, taken from the directory files, never a verdict. ----
+
+  function isoDay(ms) {
+    return ms ? new Date(ms).toISOString().slice(0, 10) : '';
+  }
+
+  // The `limit` most downloaded plugins that have a usable id: [{plugin, rank, downloads}].
+  function topPlugins(plugins, stats, limit, safeId) {
+    var rk = ranks(stats);
+    var out = [];
+    plugins.forEach(function (p) {
+      if (!p || !stats[p.id] || !(safeId || /^[a-z0-9][a-z0-9._-]{0,99}$/).test(String(p.id))) return;
+      out.push({ plugin: p, rank: rk.get(p.id), downloads: stats[p.id].downloads || 0 });
+    });
+    out.sort(function (a, b) { return a.rank - b.rank; });
+    return out.slice(0, limit || 500);
+  }
+
+  function clipText(s, n) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    if (s.length <= n) return s;
+    var cut = s.slice(0, n - 1);
+    return cut.slice(0, Math.max(cut.lastIndexOf(' '), 1)).replace(/[,;:.\s]+$/, '') + '…';
+  }
+
+  // Everything a page states about one plugin, with the date of the data it comes from.
+  function pageFacts(p, plugins, stats, rk, asOf) {
+    var st = stats[p.id] || {};
+    var vs = versionsOf(st);
+    return {
+      id: p.id, name: p.name, author: p.author || '', description: p.description || '', repo: p.repo || '',
+      downloads: st.downloads || 0, rank: rk.get(p.id) || 0, total: rk.size,
+      updated: isoDay(st.updated), latest: vs.length ? vs[vs.length - 1].version : '',
+      versions: vs.slice(-10).reverse(),
+      similar: similar(p, plugins, 6, stats).map(function (x) { return x.plugin; }),
+      asOf: asOf,
+    };
+  }
+
+  // <title> (<= 70 characters) and meta description (50-200) of a plugin page.
+  function pageMeta(f) {
+    var title = f.name + ' Obsidian plugin: downloads, versions and alternatives';
+    if (title.length > 70) title = f.name + ' Obsidian plugin: stats';
+    if (title.length > 70) title = clipText(f.name, 56) + ' (Obsidian plugin)';
+    var d = f.name + (f.author ? ' by ' + f.author : '') + ': ' + formatNumber(f.downloads) + ' downloads, #' + f.rank + ' of ' + formatNumber(f.total) +
+      ' Obsidian community plugins' + (f.updated ? ', last release ' + f.updated : '') + '. ' + f.description;
+    d = clipText(d, 190);
+    if (d.length < 50) d = d + ' Downloads, version history and similar plugins from the Obsidian directory.';
+    return { title: title, description: d };
+  }
+
+  function pageJsonLd(f, url) {
+    var app = {
+      '@context': 'https://schema.org', '@type': 'WebPage', name: pageMeta(f).title, url: url, inLanguage: 'en',
+      about: { '@type': 'SoftwareApplication', name: f.name, description: f.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Obsidian' },
+    };
+    if (f.author) app.about.author = { '@type': 'Person', name: f.author };
+    if (f.latest) app.about.softwareVersion = f.latest;
+    if (f.repo) app.about.codeRepository = 'https://github.com/' + f.repo;
+    return app;
+  }
+
   function formatNumber(n) {
     return Number(n || 0).toLocaleString('en-US');
   }
@@ -224,6 +286,7 @@
     DIRECTORY: DIRECTORY, RAW: RAW,
     parseQuery: parseQuery, versionsOf: versionsOf, compareVersions: compareVersions, ranks: ranks,
     tokens: tokens, similar: similar, search: search, checkManifest: checkManifest, checkRepo: checkRepo,
+    isoDay: isoDay, topPlugins: topPlugins, clipText: clipText, pageFacts: pageFacts, pageMeta: pageMeta, pageJsonLd: pageJsonLd,
     summary: summary, badgeMarkdown: badgeMarkdown, healthBadgeUrl: healthBadgeUrl, healthBadgeMarkdown: healthBadgeMarkdown, healthBadgeHtml: healthBadgeHtml, formatNumber: formatNumber, ago: ago,
   };
 });

@@ -31,6 +31,8 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
           node catalog/build.mjs --out "$RUNNER_TEMP/site"
+      - name: Plugin Inspector pages (dry run, 50 plugins)
+        run: node plugin-inspector/pages.mjs --out "$RUNNER_TEMP/pi" --limit 50 --min 50
       - name: Badge generator smoke test (25 plugins)
         run: node plugin-inspector/badges.js --out "$RUNNER_TEMP/badge" --limit 25
 
@@ -61,6 +63,10 @@ jobs:
       # The site is rebuilt from scratch, so a failure here stops the deploy and yesterday's site stays up.
       - name: Build the Plugin Inspector badges
         run: node plugin-inspector/badges.js --out _site/plugin-inspector/badge --budget-min 8
+      # One static page per top-500 plugin (facts from the directory files), after the catalog so it can
+      # add its sitemap line to robots.txt. Exits 1 on any validation problem, which stops the deploy.
+      - name: Build the Plugin Inspector pages
+        run: node plugin-inspector/pages.mjs --out _site --min 400
       - name: Publish to gh-pages
         working-directory: _site
         run: |
@@ -92,6 +98,8 @@ jobs:
               && curl -fsS "$base/plugin-inspector/" | grep -q "Obsidian Plugin Inspector" \
               && curl -fsS "$base/plugin-inspector/inspect.js" | grep -q "checkManifest" \
               && curl -fsS "$base/plugin-inspector/badge/section-numbering.json" | grep -q "Plugin Inspector" \
+              && curl -fsS "$base/plugin-inspector/p/dataview/" | grep -q "Dataview" \
+              && curl -fsS "$base/plugin-inspector/p/sitemap.xml" | grep -q "/plugin-inspector/p/dataview/" \
               && curl -fsS "$base/plugin-inspector/badge/" | grep -q "Add the Plugin Inspector badge" \
               && curl -fsS "$base/catalog/alternatives/" | grep -q "alternatives" \
               && curl -fsS "$base/catalog/" | grep -q "Free tools by Hidden Problems Lab" \
