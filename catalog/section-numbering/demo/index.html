@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section Numbering: live demo</title>
+<meta name="description" content="Paste Markdown with headings and see them numbered 1, 1.1, 1.2.1 or A, I, a. Pick the styles, separator, depth and a Chapter template, then copy the result.">
+<link rel="canonical" href="https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/demo/">
+<link rel="alternate" hreflang="en" href="https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/demo/">
+<link rel="alternate" hreflang="es" href="https://perezamadorluisenrique-gif.github.io/catalog/es/section-numbering/demo/">
+<link rel="alternate" hreflang="x-default" href="https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/demo/">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hidden Problems Lab">
+<meta property="og:title" content="Section Numbering: live demo">
+<meta property="og:description" content="Paste Markdown with headings and see them numbered 1, 1.1, 1.2.1 or A, I, a. Pick the styles, separator, depth and a Chapter template, then copy the result.">
+<meta property="og:url" content="https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/demo/">
+<meta property="og:image" content="https://perezamadorluisenrique-gif.github.io/catalog/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M22 22 L27 27' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/catalog/catalog.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Section Numbering: live demo","description":"Paste Markdown with headings and see them numbered 1, 1.1, 1.2.1 or A, I, a. Pick the styles, separator, depth and a Chapter template, then copy the result.","url":"https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/demo/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isBasedOn":"https://github.com/perezamadorluisenrique-gif/section-numbering","author":{"@type":"Organization","name":"Hidden Problems Lab","url":"https://perezamadorluisenrique-gif.github.io/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Catalog","item":"https://perezamadorluisenrique-gif.github.io/catalog/"},{"@type":"ListItem","position":2,"name":"Section Numbering","item":"https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/"},{"@type":"ListItem","position":3,"name":"Try it in your browser","item":"https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/demo/"}]}]</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Hidden Problems Lab</a><nav aria-label="Main"><a href="/catalog/">Catalog</a><a href="/plugin-inspector/">Plugin Inspector</a><a href="/catalog/es/section-numbering/demo/" hreflang="es" lang="es">English</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://perezamadorluisenrique-gif.github.io/catalog/">Catalog</a> <span aria-hidden="true">/</span> <a href="https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/">Section Numbering</a></nav>
+<p class="eyebrow">Try it in your browser</p>
+<h1>Section Numbering</h1>
+<p class="lead">Headings get numbers that follow the outline, in the styles you choose. Run it again after editing and the numbers update in place.</p>
+<p class="actions"><a class="btn" href="https://community.obsidian.md/plugins/section-numbering" rel="noopener">Install it in Obsidian</a> <a class="btn alt" href="https://perezamadorluisenrique-gif.github.io/catalog/section-numbering/">About this plugin</a></p>
+<div class="demo"><div class="ctl"><label>Top-level style <select id="top"><option value="1" selected>1, 2, 3</option><option value="A">A, B, C</option><option value="I">I, II, III</option><option value="a">a, b, c</option><option value="i">i, ii, iii</option></select></label><label>Other levels style <select id="other"><option value="1" selected>1, 2, 3</option><option value="A">A, B, C</option><option value="I">I, II, III</option><option value="a">a, b, c</option><option value="i">i, ii, iii</option></select></label><label>Separator <select id="sep"><option value=".">1.</option><option value=")">1)</option><option value=":">1:</option><option value=" —">1 —</option><option value="">none</option></select></label><label>Deepest level <select id="max"><option value="1">H1</option><option value="2">H2</option><option value="3">H3</option><option value="4">H4</option><option value="5">H5</option><option value="6" selected>H6</option></select></label><label>Start at <input id="start" type="number" min="1" max="999" value="1" class="num"></label><label>Top-level template <input id="tpl" type="text" value="{n}" class="txt" aria-describedby="tplh"></label><span id="tplh" class="hint">Try “Chapter {n}.”</span></div><div class="cols"><label class="area">Your text<textarea id="in" rows="12" spellcheck="false"># My book
+
+## Introduction
+
+## Method
+
+### Data
+
+### Analysis
+
+#### Checks
+
+## Results
+
+## Notes ^skipped
+</textarea></label><div class="area"><span class="lbl" id="outl">Result</span><pre id="out" class="out" aria-labelledby="outl" aria-live="polite"></pre><button type="button" id="copy" class="btn alt" data-done="Copied" data-fail="Select the text and copy it">Copy result</button></div></div><p class="hint">Headings changed: <strong id="count">0</strong>. A heading that ends in <code>^skipped</code> stays unnumbered.</p></div>
+<p class="note">This runs the plugin’s own code in this page. Nothing you type leaves your browser. The demo shows the core of the plugin; the plugin itself does this inside your notes, as you work.</p>
+<script src="/catalog/demos/section-numbering.js" defer></script>
+</main>
+<footer><p>Everything in this catalog is free and open source. Pages are generated from each product's own README and manifest, so they match the latest release.</p><p><a href="/catalog/">All products</a> · <a href="/">Hidden Problems Lab</a></p></footer>
+</body>
+</html>
