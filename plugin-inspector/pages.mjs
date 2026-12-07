@@ -12,6 +12,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { head, footFor, esc, SITE } from '../catalog/build.mjs';
+import * as guide from './abandoned.mjs';
 
 const require = createRequire(import.meta.url);
 const I = require('./inspect.js');
@@ -19,6 +20,10 @@ const { SAFE_ID } = require('./badges.js');
 
 export const BASE = `${SITE}/plugin-inspector/p/`;
 const OURS_AUTHOR = 'siulved54';
+// Wording that reads as a verdict on safety. A plugin's own description is echoed on other plugins' pages, so a
+// description that says "this plugin is dangerous" (a joke plugin does) is left out rather than quoted.
+const BANNED = /\b(is|are|looks?|seems?|considered)\s+(safe|unsafe|trusted|dangerous|secure|insecure)\b/i;
+const unescapeHtml = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 const url = (id) => `${BASE}${encodeURIComponent(id)}/`;
 
@@ -48,7 +53,7 @@ export function renderPlugin(f, ctx) {
 <ul class="facts">
 <li><strong>${esc(I.formatNumber(f.downloads))}</strong> downloads in total</li>
 <li>Rank <strong>#${f.rank}</strong> of ${esc(I.formatNumber(f.total))} plugins in the directory, by downloads</li>
-${f.updated ? `<li>Last release on <strong>${esc(f.updated)}</strong>${f.latest ? `, version ${esc(f.latest)}` : ''}</li>` : ''}
+${f.updated ? `<li>Last release on <strong>${esc(f.updated)}</strong>${f.release && f.release.days !== null ? ` (${esc(I.formatNumber(f.release.days))} days ago)` : ''}${f.latest ? `, version ${esc(f.latest)}` : ''}</li>` : ''}
 ${f.repo ? `<li>Source: <a href="https://github.com/${esc(f.repo)}" rel="noopener">github.com/${esc(f.repo)}</a></li>` : ''}
 </ul>
 <p class="note">Numbers come from the Obsidian community directory (community-plugin-stats.json) as of ${esc(f.asOf)}. They are download counts, not a recommendation.</p>
@@ -71,6 +76,16 @@ ${f.versions.map((v) => `<tr><th scope="row">${esc(v.version)}</th><td>${esc(I.f
 <ul class="related">
 ${f.similar.map((p) => `<li><a href="${link(p)}">${esc(p.name)}</a>${p.author ? ` by ${esc(p.author)}` : ''}: ${esc(I.clipText(p.description, 110))}</li>`).join('\n')}
 </ul>
+</section>
+`;
+	}
+	if (f.release && f.release.days !== null && f.release.days >= I.STALE_DAYS) {
+		h += `<section>
+<h2>Maintained plugins that do the same</h2>
+<p>The last release of ${esc(f.name)} is ${esc(I.formatNumber(f.release.days))} days old. That is a prompt to look, not a verdict: a small plugin can be finished and still work. ${f.alts.length ? 'These plugins do a similar job and have had a release in the last year:' : 'No similar plugin with a release in the last year turned up in the directory.'} See <a href="/plugin-inspector/abandoned/">how to tell if an Obsidian plugin is abandoned</a>.</p>
+${f.alts.length ? `<ul class="related">
+${f.alts.map((a) => `<li><a href="${link(a.plugin)}">${esc(a.plugin.name)}</a>${a.plugin.author ? ` by ${esc(a.plugin.author)}` : ''} (last release ${esc(a.lastRelease)}): ${esc(I.clipText(a.plugin.description, 110))}</li>`).join('\n')}
+</ul>` : ''}
 </section>
 `;
 	}
@@ -104,7 +119,7 @@ export function renderIndex(rows, asOf) {
 	let h = head({ title, description, canonical: BASE, image: `${SITE}/catalog/og-default.png`, jsonld });
 	h += `<nav class="crumbs" aria-label="Breadcrumb"><a href="/plugin-inspector/">Plugin Inspector</a></nav>
 <h1>Most downloaded Obsidian plugins</h1>
-<p class="lead">Downloads, rank and version history of the ${rows.length} most downloaded community plugins. Data from the official directory as of ${esc(asOf)}. For any other plugin, use the <a href="/plugin-inspector/">Plugin Inspector</a>.</p>
+<p class="lead">Downloads, rank and version history of the ${rows.length} most downloaded community plugins. Data from the official directory as of ${esc(asOf)}. For any other plugin, use the <a href="/plugin-inspector/">Plugin Inspector</a>. Relying on a plugin that has not had a release in a while? Read <a href="/plugin-inspector/abandoned/">how to tell if an Obsidian plugin is abandoned</a>.</p>
 <ol class="related">
 ${rows.map((r) => `<li><a href="/plugin-inspector/p/${encodeURIComponent(r.plugin.id)}/">${esc(r.plugin.name)}</a>: ${esc(I.formatNumber(r.downloads))} downloads</li>`).join('\n')}
 </ol>
@@ -117,7 +132,9 @@ export function renderSitemap(urls, date) {
 }
 
 // Writes the pages, the index and p/sitemap.xml under <out>/plugin-inspector/p/. Returns the page count.
-export function generate({ plugins, stats, out, limit = 500, date = new Date().toISOString().slice(0, 10) }) {
+// `guide`, when given, is {rows, total} from abandoned.mjs buildRows: its two pages are written and listed in the sitemap.
+export function generate({ plugins, stats, out, limit = 500, now = Date.now(), date = new Date(now).toISOString().slice(0, 10), guide: guideData = null }) {
+	plugins = plugins.map((p) => (BANNED.test(String(p.description || '')) ? { ...p, description: '' } : p));
 	const rk = I.ranks(stats);
 	const top = I.topPlugins(plugins, stats, limit, SAFE_ID);
 	const ids = new Set(top.map((r) => r.plugin.id));
@@ -127,6 +144,8 @@ export function generate({ plugins, stats, out, limit = 500, date = new Date().t
 	const urls = [BASE];
 	for (const r of top) {
 		const f = I.pageFacts(r.plugin, plugins, stats, rk, date);
+		f.release = I.releaseAge(r.plugin.id, stats, now);
+		f.alts = f.release.days !== null && f.release.days >= I.STALE_DAYS ? I.maintainedAlternatives(r.plugin, plugins, stats, now, { limit: 3, safeId: SAFE_ID }) : [];
 		// Our own plugins that are about the same thing, if the similarity finds any, never the plugin itself.
 		const simIds = new Set(f.similar.map((p) => p.id));
 		f.ours = I.similar(r.plugin, ours, 3, stats).map((x) => x.plugin).filter((p) => p.id !== r.plugin.id && !simIds.has(p.id));
@@ -136,6 +155,7 @@ export function generate({ plugins, stats, out, limit = 500, date = new Date().t
 		urls.push(url(r.plugin.id));
 	}
 	fs.writeFileSync(path.join(root, 'index.html'), renderIndex(top, date));
+	if (guideData) urls.push(...guide.writePages({ out, data: { ...guideData, asOf: date, pageIds: ids } }));
 	fs.writeFileSync(path.join(root, 'sitemap.xml'), renderSitemap(urls, date));
 	// robots.txt is written by the catalog build; a second Sitemap line points crawlers at ours.
 	const robots = path.join(out, 'robots.txt');
@@ -154,15 +174,14 @@ export function validate(out) {
 	const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 	const files = [path.join(root, 'index.html')];
 	for (const d of fs.readdirSync(root, { withFileTypes: true })) if (d.isDirectory()) files.push(path.join(root, d.name, 'index.html'));
-	const BANNED = /\b(is|are|looks?|seems?|considered)\s+(safe|unsafe|trusted|dangerous|secure|insecure)\b/i;
 	for (const p of files) {
 		const rel = path.relative(out, p);
 		const h = fs.readFileSync(p, 'utf8');
 		const need = (ok, msg) => ok || errs.push(`${rel}: ${msg}`);
 		const title = /<title>([^<]+)<\/title>/.exec(h);
-		need(title && title[1].length <= 70, 'title missing or over 70 chars');
+		need(title && unescapeHtml(title[1]).length <= 70, 'title missing or over 70 chars');
 		const d = /<meta name="description" content="([^"]*)"/.exec(h);
-		need(d && d[1].length >= 50 && d[1].length <= 200, 'description missing or not 50-200 chars');
+		need(d && unescapeHtml(d[1]).length >= 50 && unescapeHtml(d[1]).length <= 200, 'description missing or not 50-200 chars');
 		need((h.match(/<h1[ >]/g) || []).length === 1, 'needs exactly one h1');
 		for (const k of ['og:title', 'og:description', 'og:image', 'og:url']) need(h.includes(`property="${k}"`), `missing ${k}`);
 		const can = /rel="canonical" href="([^"]+)"/.exec(h);
@@ -178,7 +197,9 @@ export function validate(out) {
 		need(!/<script(?![^>]*ld\+json)/.test(h), 'unexpected script');
 		need(!BANNED.test(h.replace(/<[^>]+>/g, ' ')), 'verdict wording (safe/unsafe)');
 	}
-	return { pages: files.length, errors: errs };
+	const guideFiles = [path.join(out, 'plugin-inspector', 'abandoned', 'index.html'), path.join(out, 'plugin-inspector', 'es', 'abandonados', 'index.html')];
+	if (guideFiles.some((g) => fs.existsSync(g))) errs.push(...guide.validate(out, sitemap));
+	return { pages: files.length + (guideFiles.some((g) => fs.existsSync(g)) ? 2 : 0), errors: errs };
 }
 
 async function main(argv) {
@@ -188,7 +209,7 @@ async function main(argv) {
 	};
 	const out = arg('--out');
 	if (!out) {
-		console.error('Usage: pages.mjs --out <dir> [--limit 500]');
+		console.error('Usage: pages.mjs --out <dir> [--limit 500] [--min n] [--no-guide]');
 		return 2;
 	}
 	const get = async (f) => {
@@ -197,7 +218,17 @@ async function main(argv) {
 		return r.json();
 	};
 	const [plugins, stats] = await Promise.all([get('community-plugins.json'), get('community-plugin-stats.json')]);
-	const n = generate({ plugins, stats, out: path.resolve(out), limit: Number(arg('--limit', 500)) });
+	const now = Date.now();
+	let guideData = null;
+	if (!argv.includes('--no-guide')) {
+		const optout = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./optout.json', import.meta.url)), 'utf8'));
+		guideData = guide.buildRows({ plugins, stats, now, optout, safeId: SAFE_ID });
+		const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+		await guide.addArchived(guideData.rows, { token });
+		const unknown = guideData.rows.filter((r) => r.archived === undefined).length;
+		if (unknown) console.log(`guide: ${unknown} of ${guideData.rows.length} repositories could not be read from GitHub`);
+	}
+	const n = generate({ plugins, stats, out: path.resolve(out), limit: Number(arg('--limit', 500)), now, guide: guideData });
 	const v = validate(path.resolve(out));
 	console.log(`plugin pages: ${n} written, ${v.pages} validated, ${v.errors.length} problems`);
 	for (const e of v.errors.slice(0, 30)) console.log('  ' + e);

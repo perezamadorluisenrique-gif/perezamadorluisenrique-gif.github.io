@@ -49,3 +49,7 @@ footer{max-width:960px;margin:0 auto;padding:16px;border-top:1px solid var(--lin
 .tree ul{list-style:none;margin:0;padding-left:1.1em}.tree>ul{padding-left:0}.tree .badge{display:inline-block;min-width:1.6em;text-align:center;padding:0 7px;border-radius:999px;background:var(--btn);color:var(--btn-text);font-size:.82rem}
 .preview table{border-collapse:collapse}.preview th,.preview td{border:1px solid var(--line);padding:4px 10px}.preview th{background:var(--bg)}
 .area .btn{align-self:flex-start}.area .out{max-height:440px;overflow:auto}
+textarea#ids{display:block;width:100%;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);resize:vertical}
+.checker .btn{font:inherit;font-weight:600;padding:10px 18px;min-height:44px;border:0;border-radius:10px;background:var(--btn);color:var(--btn-text);cursor:pointer}.checker .btn:disabled{opacity:.55;cursor:default}
+.alts{margin:0;padding-left:1.1em}.compare small.hint{display:block}.stale td:nth-child(2){white-space:nowrap}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--link);outline-offset:2px}
