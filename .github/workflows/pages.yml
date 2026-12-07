@@ -32,7 +32,11 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
           node catalog/build.mjs --out "$RUNNER_TEMP/site"
       - name: Plugin Inspector pages (dry run, 50 plugins)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node plugin-inspector/pages.mjs --out "$RUNNER_TEMP/pi" --limit 50 --min 50
+      - name: IndexNow (dry run)
+        run: node plugin-inspector/indexnow.mjs --site "$RUNNER_TEMP/pi" --dry-run || true
       - name: Badge generator smoke test (25 plugins)
         run: node plugin-inspector/badges.js --out "$RUNNER_TEMP/badge" --limit 25
 
@@ -53,7 +57,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html stats.js .nojekyll _site/
+          cp index.html stats.js .nojekyll de6a22f9926dac602e2f1265b34de882.txt _site/
           cp -r .well-known plugin-inspector pro _site/
       - name: Build the catalog
         run: |
@@ -63,10 +67,22 @@ jobs:
       # The site is rebuilt from scratch, so a failure here stops the deploy and yesterday's site stays up.
       - name: Build the Plugin Inspector badges
         run: node plugin-inspector/badges.js --out _site/plugin-inspector/badge --budget-min 8
-      # One static page per top-500 plugin (facts from the directory files), after the catalog so it can
-      # add its sitemap line to robots.txt. Exits 1 on any validation problem, which stops the deploy.
+      # One static page per top-2,000 plugin (facts from the directory files) plus the "abandoned plugin" guide in
+      # English and Spanish, after the catalog so it can add its sitemap line to robots.txt. The guide reads
+      # `archived` from the GitHub API with the workflow token. Exits 1 on any validation problem, which stops the deploy.
       - name: Build the Plugin Inspector pages
-        run: node plugin-inspector/pages.mjs --out _site --min 400
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node plugin-inspector/pages.mjs --out _site --limit 2000 --min 1800
+      # The URLs the live sitemaps list today, so the daily run can tell IndexNow only what is new.
+      - name: Remember the URLs listed before this deploy
+        run: |
+          base=https://perezamadorluisenrique-gif.github.io
+          : > "$RUNNER_TEMP/prev-urls.txt"
+          for s in sitemap.xml plugin-inspector/p/sitemap.xml; do
+            curl -fsS "$base/$s" 2>/dev/null | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' >> "$RUNNER_TEMP/prev-urls.txt" || true
+          done
+          wc -l "$RUNNER_TEMP/prev-urls.txt"
       - name: Publish to gh-pages
         working-directory: _site
         run: |
@@ -83,6 +99,22 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds"
+      # Bing, Yandex, Seznam and Naver learn of new pages through IndexNow (Google does not use it). After the
+      # Pages build is serving the key file; a push to main sends every URL, the daily run only the new ones.
+      # A failure is logged and never stops the deploy.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          key=de6a22f9926dac602e2f1265b34de882
+          for i in $(seq 1 30); do
+            curl -fsS "https://perezamadorluisenrique-gif.github.io/$key.txt" 2>/dev/null | grep -q "$key" && break
+            sleep 20
+          done
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            node plugin-inspector/indexnow.mjs --site _site --prev "$RUNNER_TEMP/prev-urls.txt"
+          else
+            node plugin-inspector/indexnow.mjs --site _site
+          fi
 
   # Live check: the landing page and the asset links file Android verifies.
   live:
@@ -101,6 +133,9 @@ jobs:
               && curl -fsS "$base/plugin-inspector/p/dataview/" | grep -q "Dataview" \
               && curl -fsS "$base/plugin-inspector/p/sitemap.xml" | grep -q "/plugin-inspector/p/dataview/" \
               && curl -fsS "$base/plugin-inspector/badge/" | grep -q "Add the Plugin Inspector badge" \
+              && curl -fsS "$base/plugin-inspector/abandoned/" | grep -q "How to tell if an Obsidian plugin is abandoned" \
+              && curl -fsS "$base/plugin-inspector/es/abandonados/" | grep -q "Cómo saber si un plugin de Obsidian" \
+              && curl -fsS "$base/de6a22f9926dac602e2f1265b34de882.txt" | grep -q "de6a22f9926dac602e2f1265b34de882" \
               && curl -fsS "$base/catalog/alternatives/" | grep -q "alternatives" \
               && curl -fsS "$base/catalog/" | grep -q "Free tools by Hidden Problems Lab" \
               && curl -fsS "$base/catalog/section-numbering/" | grep -q "Section Numbering" \

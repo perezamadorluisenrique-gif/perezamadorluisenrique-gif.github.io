@@ -16,7 +16,8 @@ General rules: the owner's Claude project instructions. This file adds only what
 | Catalog (one page per free product, sitemap, robots; reads each repo's README and manifest) | `node catalog/build.mjs --out /tmp/site [--local <dir with the clones>]` |
 | Live demos (bundles of five plugins' pure logic, committed; rebuild when a plugin's logic changes; needs `npx esbuild`) | `node catalog/demos/build.mjs --from <folder with the clones>` |
 | Inspector CLI (same checks, on a local folder or owner/repo; exit 1 on fail) | `node plugin-inspector/cli.js <folder\|owner/repo> [--json] [--offline]` |
-| Static plugin pages (top 500 of the directory at `/plugin-inspector/p/<id>/`, index, `p/sitemap.xml`, a `Sitemap:` line added to `robots.txt`; run after `catalog/build.mjs` in the same `_site`; validates every page and exits 1 on a problem; facts only, never "safe/unsafe") | `node plugin-inspector/pages.mjs --out /tmp/site [--limit n]` |
+| Static plugin pages (top 2,000 of the directory at `/plugin-inspector/p/<id>/`, index, `p/sitemap.xml`, a `Sitemap:` line added to `robots.txt`, plus the "how to tell if an Obsidian plugin is abandoned" guide at `/plugin-inspector/abandoned/` and `/plugin-inspector/es/abandonados/` (`plugin-inspector/abandoned.mjs`, client `abandoned.js`, opt-out list `optout.json`; reads `archived` for 100 repositories from the GitHub API with `GITHUB_TOKEN`); run after `catalog/build.mjs` in the same `_site`; validates every page and exits 1 on a problem; facts only, never "safe/unsafe") | `node plugin-inspector/pages.mjs --out /tmp/site [--limit n] [--no-guide]` |
+| IndexNow ping (Bing, Yandex, Seznam, Naver) for every URL in the site's sitemaps, or only the new ones with `--prev <file of the URLs listed before>`; never fails a deploy | `node plugin-inspector/indexnow.mjs --site _site [--prev f] [--dry-run]` |
 | Health badges (one shields.io JSON per directory plugin; ~1 min for 10,000; daily deploy runs it) | `node plugin-inspector/badges.js --out <dir> [--limit n]` |
 
 ## Rules
@@ -35,6 +36,8 @@ General rules: the owner's Claude project instructions. This file adds only what
 - Every product page also has `/catalog/es/<slug>/` and a "From the same author" block (`SAME_AUTHOR` in `catalog/build.mjs`).
 
 ## Traps
+- IndexNow: the key is the 32-hex `<key>.txt` file in the repo root (its content is its own name; `pages.yml` copies it into `_site` and pings after the deploy). Google does not use IndexNow: for Google the site still has to be added in Search Console and its sitemap submitted (a task for Enrique). Never rename or delete the key file without changing `pages.yml`.
+- The guide page has the only scripts allowed on the Inspector's static pages (`inspect.js`, `abandoned.js`); its figures come from the data and a test fails on a number that is not in it. Wording stays factual: "a prompt to look, not a verdict".
 - Never add a folder named after an app repo: the project site at that path wins.
 - Keep `.nojekyll`, or Pages stops serving `.well-known`.
 - A new top-level folder must also go in the deploy job's `cp` line in `.github/workflows/pages.yml`, or it is never published.

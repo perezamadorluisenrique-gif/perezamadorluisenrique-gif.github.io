@@ -248,7 +248,7 @@
   function pageMeta(f) {
     var title = f.name + ' Obsidian plugin: downloads, versions and alternatives';
     if (title.length > 70) title = f.name + ' Obsidian plugin: stats';
-    if (title.length > 70) title = clipText(f.name, 56) + ' (Obsidian plugin)';
+    if (title.length > 70) title = clipText(f.name, 50) + ' (Obsidian plugin)';
     var d = f.name + (f.author ? ' by ' + f.author : '') + ': ' + formatNumber(f.downloads) + ' downloads, #' + f.rank + ' of ' + formatNumber(f.total) +
       ' Obsidian community plugins' + (f.updated ? ', last release ' + f.updated : '') + '. ' + f.description;
     d = clipText(d, 190);
@@ -271,6 +271,109 @@
     return Number(n || 0).toLocaleString('en-US');
   }
 
+  // ---- Release age and plugin lists (the "is it abandoned?" guide): facts from the stats file, never a verdict. ----
+
+  var STALE_DAYS = 730;
+  var FRESH_DAYS = 365;
+  var DAY_MS = 86400000;
+
+  // Date of a plugin's last release (stats `updated`) and how many days ago that was at `now` (ms).
+  function releaseAge(id, stats, now) {
+    var st = stats && stats[id];
+    if (!st || !st.updated) return { lastRelease: '', days: null };
+    return { lastRelease: isoDay(st.updated), days: Math.max(0, Math.floor(((now === undefined ? Date.now() : now) - st.updated) / DAY_MS)) };
+  }
+
+  // The most downloaded plugins whose last release is `minDays` or more days old: [{plugin, downloads, lastRelease, days}].
+  // `exclude` is a Set of ids to leave out (authors who asked to come off the list).
+  function staleList(plugins, stats, now, opts) {
+    opts = opts || {};
+    var minDays = opts.minDays === undefined ? STALE_DAYS : opts.minDays;
+    var minDownloads = opts.minDownloads === undefined ? 1000 : opts.minDownloads;
+    var limit = opts.limit === undefined ? 100 : opts.limit;
+    var out = [];
+    plugins.forEach(function (p) {
+      if (!p || !stats[p.id] || (opts.exclude && opts.exclude.has(p.id))) return;
+      if (opts.safeId && !opts.safeId.test(String(p.id))) return;
+      var downloads = stats[p.id].downloads || 0;
+      var age = releaseAge(p.id, stats, now);
+      if (age.days === null || age.days < minDays || downloads < minDownloads) return;
+      out.push({ plugin: p, downloads: downloads, lastRelease: age.lastRelease, days: age.days });
+    });
+    out.sort(function (a, b) { return b.downloads - a.downloads; });
+    return out.slice(0, limit);
+  }
+
+  // Plugins that do the same job as `target` and have had a release in the last year: the 40 closest by
+  // description, then the most downloaded first. [{plugin, downloads, lastRelease, days}]
+  function maintainedAlternatives(target, plugins, stats, now, opts) {
+    opts = opts || {};
+    var limit = opts.limit === undefined ? 5 : opts.limit;
+    var maxDays = opts.maxDays === undefined ? FRESH_DAYS : opts.maxDays;
+    var out = [];
+    similar(target, plugins, 40, stats).forEach(function (x) {
+      var p = x.plugin;
+      if (p.id === target.id || !stats[p.id]) return;
+      if (opts.safeId && !opts.safeId.test(String(p.id))) return;
+      var age = releaseAge(p.id, stats, now);
+      if (age.days === null || age.days > maxDays) return;
+      out.push({ plugin: p, downloads: stats[p.id].downloads || 0, lastRelease: age.lastRelease, days: age.days });
+    });
+    out.sort(function (a, b) { return b.downloads - a.downloads; });
+    return out.slice(0, limit);
+  }
+
+  // The contents of .obsidian/community-plugins.json (a JSON array), or ids separated by commas, spaces or
+  // lines. Empty entries and repeats are dropped. With `known` (a Set of directory ids) also returns the
+  // ids it does not recognise. At most 2,000 ids are read.
+  function parsePluginList(text, known) {
+    var raw = String(text || '').trim();
+    var items = null;
+    if (raw.charAt(0) === '[') {
+      try {
+        var j = JSON.parse(raw);
+        if (Array.isArray(j)) items = j.filter(function (x) { return typeof x === 'string'; });
+      } catch (e) { items = null; }
+    }
+    if (!items) items = raw.split(/[\s,;]+/);
+    var seen = new Set(), ids = [];
+    items.forEach(function (x) {
+      var id = String(x).replace(/^["'\[\]\s]+|["'\[\]\s,]+$/g, '');
+      if (!id || seen.has(id) || ids.length >= 2000) return;
+      seen.add(id);
+      ids.push(id);
+    });
+    return { ids: ids, unknown: known ? ids.filter(function (id) { return !known.has(id); }) : [] };
+  }
+
+  // One row per id: what the directory says about it today. `removed` is the parsed
+  // community-plugins-removed.json (array of {id, name, reason}) or a Map id -> entry.
+  // status: 'listed' | 'removed' | 'not-listed'. Plugins with a last release of 730 days or more
+  // also get `alternatives` (maintained plugins that do the same). A row is a fact, not a verdict.
+  function checkList(ids, plugins, stats, removed, now, opts) {
+    opts = opts || {};
+    var byId = new Map();
+    plugins.forEach(function (p) { byId.set(p.id, p); });
+    var gone = new Map();
+    if (removed instanceof Map) gone = removed;
+    else (removed || []).forEach(function (r) { if (r && r.id) gone.set(r.id, r); });
+    return ids.map(function (id) {
+      var p = byId.get(id);
+      if (!p) {
+        var r = gone.get(id);
+        if (r) return { id: id, name: r.name || id, status: 'removed', reason: r.reason || '', downloads: 0, lastRelease: '', days: null, stale: false, alternatives: [] };
+        return { id: id, name: id, status: 'not-listed', reason: '', downloads: 0, lastRelease: '', days: null, stale: false, alternatives: [] };
+      }
+      var age = releaseAge(id, stats, now);
+      var stale = age.days !== null && age.days >= STALE_DAYS;
+      return {
+        id: id, name: p.name, status: 'listed', reason: '', downloads: (stats[id] && stats[id].downloads) || 0,
+        lastRelease: age.lastRelease, days: age.days, stale: stale,
+        alternatives: stale ? maintainedAlternatives(p, plugins, stats, now, { limit: opts.altLimit === undefined ? 3 : opts.altLimit }) : [],
+      };
+    });
+  }
+
   // "3 days ago", "5 months ago" from a ms timestamp.
   function ago(ms, now) {
     var s = Math.max(0, ((now || Date.now()) - ms) / 1000);
@@ -287,6 +390,7 @@
     parseQuery: parseQuery, versionsOf: versionsOf, compareVersions: compareVersions, ranks: ranks,
     tokens: tokens, similar: similar, search: search, checkManifest: checkManifest, checkRepo: checkRepo,
     isoDay: isoDay, topPlugins: topPlugins, clipText: clipText, pageFacts: pageFacts, pageMeta: pageMeta, pageJsonLd: pageJsonLd,
+    STALE_DAYS: STALE_DAYS, FRESH_DAYS: FRESH_DAYS, releaseAge: releaseAge, staleList: staleList, maintainedAlternatives: maintainedAlternatives, parsePluginList: parsePluginList, checkList: checkList,
     summary: summary, badgeMarkdown: badgeMarkdown, healthBadgeUrl: healthBadgeUrl, healthBadgeMarkdown: healthBadgeMarkdown, healthBadgeHtml: healthBadgeHtml, formatNumber: formatNumber, ago: ago,
   };
 });
