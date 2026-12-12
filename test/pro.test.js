@@ -188,8 +188,8 @@ test('Bolsterfy buttons say Coming soon while the shop switch is off and carry t
   assert.strictEqual(core.buyState(mk(true), 'x', 'es').href, SHOP + '/plugins/x?ref=gh-pro');
   assert.strictEqual(core.buyState(mk(true), 'x', 'en', '<bad>').href, SHOP + '/plugins/x?ref=gh-pro');
   assert.strictEqual(core.buyState(mk(true), 'nope', 'en').enabled, false);
-  // the real config is switched off, so every live page shows Coming soon today
-  for (const id of Object.keys(config.products)) assert.strictEqual(core.buyState(config, id, 'en', 'gh-pro').enabled, false, id);
+  // the real config is switched on: every product with a shop page sells, Linkvane Pro still says Coming soon
+  for (const id of Object.keys(config.products)) assert.strictEqual(core.buyState(config, id, 'en', 'gh-pro').enabled, id !== 'linkvane-pro', id);
 });
 
 test('buyState: empty, bad and good checkout URLs', () => {
