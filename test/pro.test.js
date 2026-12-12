@@ -28,6 +28,10 @@ const BUNDLES = {
   'all-obsidian': 'bundle-all-obsidian',
 };
 const PACKS = ['kdp-book-vault', 'thesis-vault'];
+// Template vaults and the bundles that contain one are hidden (owner, 2026-12-12: not ready yet). Their pages stay
+// at their URLs with "Coming soon", but nothing links to them and config.json has no checkoutUrl for them.
+const HIDDEN = ['kdp-book-vault', 'thesis-report-vault', 'bundle-author', 'bundle-academic', 'bundle-all-obsidian'];
+const HIDDEN_DIRS = ['kdp-book-vault', 'thesis-vault', 'bundles/author', 'bundles/academic', 'bundles/all-obsidian'];
 const PRICES = {
   'book-studio-pro': '29 USD', 'section-numbering-pro': '29 USD', 'update-radar-pro': '24 USD',
   'typography-pro': '15 USD', 'text-case-pro': '12 USD', 'dataview-to-bases-pro': '19 USD',
@@ -61,6 +65,10 @@ test('config.json points every product at the Bolsterfy shop, now switched on', 
     assert.ok(p.name.length > 0);
     if (id === 'linkvane-pro') {
       assert.strictEqual(p.checkoutUrl, '', 'Linkvane Pro has no shop page yet (WordPress products are still hidden in the shop)');
+      continue;
+    }
+    if (HIDDEN.includes(id)) {
+      assert.strictEqual(p.checkoutUrl, '', id + ' is hidden: no Buy button until the template vaults are ready');
       continue;
     }
     assert.ok(core.safeHttpsUrl(p.checkoutUrl), id + ' checkoutUrl must be https://');
@@ -131,18 +139,27 @@ test('the Pro pages never say sales are open or closed, so they stay true when t
   }
 });
 
-test('every pro page links in its footer to every product', () => {
+test('every pro page links in its footer to every product that is not hidden', () => {
   for (const f of htmlFiles(proDir)) {
     const h = fs.readFileSync(f, 'utf8');
     const rel = path.relative(proDir, f);
     const es = h.includes('<html lang="es">');
     const foot = h.slice(h.indexOf('<footer>'));
-    for (const dir of Object.keys(PRODUCTS)) {
+    for (const dir of Object.keys(PRODUCTS).filter((d) => !HIDDEN_DIRS.includes(d))) {
       assert.ok(foot.includes(`href="/pro/${dir}/${es ? 'es/' : ''}"`), rel + ' footer links ' + dir);
     }
-    for (const dir of Object.keys(BUNDLES)) {
+    for (const dir of Object.keys(BUNDLES).filter((d) => !HIDDEN_DIRS.includes('bundles/' + d))) {
       assert.ok(foot.includes(`href="/pro/bundles/${dir}/${es ? 'es/' : ''}"`), rel + ' footer links bundle ' + dir);
     }
+  }
+});
+
+test('hidden template vaults and their bundles are linked from no other pro page', () => {
+  for (const f of htmlFiles(proDir)) {
+    const rel = path.relative(proDir, f).split(path.sep).join('/');
+    if (HIDDEN_DIRS.some((d) => rel.startsWith(d + '/'))) continue;
+    const h = fs.readFileSync(f, 'utf8');
+    for (const d of HIDDEN_DIRS) assert.ok(!h.includes(`href="/pro/${d}/`), rel + ' links hidden ' + d);
   }
 });
 
@@ -188,8 +205,8 @@ test('Bolsterfy buttons say Coming soon while the shop switch is off and carry t
   assert.strictEqual(core.buyState(mk(true), 'x', 'es').href, SHOP + '/plugins/x?ref=gh-pro');
   assert.strictEqual(core.buyState(mk(true), 'x', 'en', '<bad>').href, SHOP + '/plugins/x?ref=gh-pro');
   assert.strictEqual(core.buyState(mk(true), 'nope', 'en').enabled, false);
-  // the real config is switched on: every product with a shop page sells, Linkvane Pro still says Coming soon
-  for (const id of Object.keys(config.products)) assert.strictEqual(core.buyState(config, id, 'en', 'gh-pro').enabled, id !== 'linkvane-pro', id);
+  // the real config is switched on: every product with a shop page sells; Linkvane Pro and the hidden ones say Coming soon
+  for (const id of Object.keys(config.products)) assert.strictEqual(core.buyState(config, id, 'en', 'gh-pro').enabled, id !== 'linkvane-pro' && !HIDDEN.includes(id), id);
 });
 
 test('buyState: empty, bad and good checkout URLs', () => {
