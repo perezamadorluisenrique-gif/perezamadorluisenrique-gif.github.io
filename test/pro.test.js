@@ -47,12 +47,12 @@ function htmlFiles(dir) {
   });
 }
 
-test('config.json points every product at the Bolsterfy shop, which is still switched off', () => {
+test('config.json points every product at the Bolsterfy shop, now switched on', () => {
   assert.deepStrictEqual(Object.keys(config).sort(), ['provider', 'providers', 'products'].sort());
   assert.strictEqual(config.provider, 'bolsterfy');
   assert.deepStrictEqual(Object.keys(config.providers), ['bolsterfy']);
   assert.strictEqual(config.providers.bolsterfy.baseUrl, SHOP);
-  assert.strictEqual(config.providers.bolsterfy.open, false, 'the shop switch stays off until the owner turns sales on');
+  assert.strictEqual(config.providers.bolsterfy.open, true, 'the shop is open (owner turned sales on, 2026-12-12)');
   assert.deepStrictEqual(Object.keys(config.products), [...Object.values(PRODUCTS), ...Object.values(BUNDLES)]);
   for (const [id, p] of Object.entries(config.products)) {
     assert.deepStrictEqual(Object.keys(p).filter((k) => k !== 'teamPrice').sort(), ['checkoutUrl', 'name', 'price', 'productId']);
@@ -60,7 +60,7 @@ test('config.json points every product at the Bolsterfy shop, which is still swi
     assert.strictEqual(p.teamPrice, TEAM[id], id + ' team price');
     assert.ok(p.name.length > 0);
     if (id === 'linkvane-pro') {
-      assert.strictEqual(p.checkoutUrl, '', 'Linkvane Pro is not on sale yet');
+      assert.strictEqual(p.checkoutUrl, '', 'Linkvane Pro has no shop page yet (WordPress products are still hidden in the shop)');
       continue;
     }
     assert.ok(core.safeHttpsUrl(p.checkoutUrl), id + ' checkoutUrl must be https://');
@@ -188,8 +188,8 @@ test('Bolsterfy buttons say Coming soon while the shop switch is off and carry t
   assert.strictEqual(core.buyState(mk(true), 'x', 'es').href, SHOP + '/plugins/x?ref=gh-pro');
   assert.strictEqual(core.buyState(mk(true), 'x', 'en', '<bad>').href, SHOP + '/plugins/x?ref=gh-pro');
   assert.strictEqual(core.buyState(mk(true), 'nope', 'en').enabled, false);
-  // the real config is switched off, so every live page shows Coming soon today
-  for (const id of Object.keys(config.products)) assert.strictEqual(core.buyState(config, id, 'en', 'gh-pro').enabled, false, id);
+  // the real config is switched on: every product with a shop page sells, Linkvane Pro still says Coming soon
+  for (const id of Object.keys(config.products)) assert.strictEqual(core.buyState(config, id, 'en', 'gh-pro').enabled, id !== 'linkvane-pro', id);
 });
 
 test('buyState: empty, bad and good checkout URLs', () => {
