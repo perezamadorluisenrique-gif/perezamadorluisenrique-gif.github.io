@@ -3,7 +3,7 @@
   "providers": {
     "bolsterfy": {
       "baseUrl": "https://plugins.bolsterfy.com",
-      "open": false
+      "open": true
     }
   },
   "products": {
