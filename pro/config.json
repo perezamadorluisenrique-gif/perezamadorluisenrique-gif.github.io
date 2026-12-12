@@ -58,13 +58,13 @@
     "kdp-book-vault": {
       "name": "KDP Book Vault",
       "price": "19 USD",
-      "checkoutUrl": "https://plugins.bolsterfy.com/plugins/kdp-book-vault",
+      "checkoutUrl": "",
       "productId": ""
     },
     "thesis-report-vault": {
       "name": "Thesis and Report Vault",
       "price": "12 USD",
-      "checkoutUrl": "https://plugins.bolsterfy.com/plugins/thesis-report-vault",
+      "checkoutUrl": "",
       "productId": ""
     },
     "bundle-writer": {
@@ -76,19 +76,19 @@
     "bundle-author": {
       "name": "Author bundle",
       "price": "45 USD",
-      "checkoutUrl": "https://plugins.bolsterfy.com/bundles/author",
+      "checkoutUrl": "",
       "productId": ""
     },
     "bundle-academic": {
       "name": "Academic bundle",
       "price": "42 USD",
-      "checkoutUrl": "https://plugins.bolsterfy.com/bundles/academic",
+      "checkoutUrl": "",
       "productId": ""
     },
     "bundle-all-obsidian": {
       "name": "All Obsidian bundle",
       "price": "99 USD",
-      "checkoutUrl": "https://plugins.bolsterfy.com/bundles/all-obsidian",
+      "checkoutUrl": "",
       "productId": "",
       "teamPrice": "249 USD"
     }
