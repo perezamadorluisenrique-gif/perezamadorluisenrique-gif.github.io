@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 export const HOST = 'perezamadorluisenrique-gif.github.io';
 export const ENDPOINT = 'https://api.indexnow.org/indexnow';
 export const MAX_PER_REQUEST = 10000;
-export const SITEMAPS = ['sitemap.xml', 'plugin-inspector/p/sitemap.xml'];
+export const SITEMAPS = ['sitemap.xml', 'plugin-inspector/p/sitemap.xml', 'clasicos/sitemap.xml'];
 
 export const urlsFromSitemap = (xml) => [...String(xml).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 

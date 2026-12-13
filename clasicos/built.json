@@ -1,0 +1,418 @@
+{
+ "abel-sanchez": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 152,
+  "sha256": "f760ff7850fde90d1656daed0fca11ad1f1164fa7b9397b85b7206bf2d10303d",
+  "title": "Abel Sánchez",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 152 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "ariel": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 78,
+  "sha256": "100e37f2ef28c4a9c390418162c62f50bb713b917406ddf7a1be1feccfd8f0e2",
+  "title": "Ariel",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 78 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "azul": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 158,
+  "sha256": "9e5a391353b7c28783ce5da5709abaf03eaac0025a63f3804dbb85c50c010bb5",
+  "title": "Azul…",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 158 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "cantos-de-vida-y-esperanza": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 74,
+  "sha256": "a8b5a9335142de65ffc8aaa07f707202a3e78e41bd89b794d0a299edebd2e5a2",
+  "title": "Cantos de vida y esperanza",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 74 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "cuentos-de-amor-de-locura-y-de-muerte": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 186,
+  "sha256": "e3c2f9a08d3d1d236290f6069af7f5bd94c8dad4d1df173e80e277869987d2fc",
+  "title": "Cuentos de amor de locura y de muerte",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 186 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "don-quijote": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 756,
+  "sha256": "04ee7c5247de9aebbf404c2f7a76ee7d6d3c2021e7eff7896c8d15e2b3fed925",
+  "title": "Don Quijote de la Mancha",
+  "trim": "8\" × 10\"",
+  "warnings": [
+   "info: 756 pages at 8\" × 10\". Inside margin 0.875 in (KDP minimum for this page count: 0.875 in)."
+  ]
+ },
+ "el-buscon": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 152,
+  "sha256": "e0a9f6c8a5ffdb9703ea1ff971add6cddec6dabffceed99bc653ce4b0bb4dfe8",
+  "title": "La vida del Buscón",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 152 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "el-clavo": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 78,
+  "sha256": "f2b5ae8748f5459b3a402a19c472f9688ea8e4f236c615bdb4bc5ca69c7e98de",
+  "title": "El clavo",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 78 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "el-senor-y-lo-demas-son-cuentos": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 170,
+  "sha256": "a49eaeaff336b25a7a606a7f4b1be97cc7f6fb52e9d976f766ab1672711a0c7a",
+  "title": "El Señor y lo demás, son cuentos",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 170 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "el-si-de-las-ninas": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 102,
+  "sha256": "4dd03e68250401c53e46345b3db4c69bd455ac892801edd4af925b7b69209949",
+  "title": "El sí de las niñas",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 102 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "en-las-orillas-del-sar": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 124,
+  "sha256": "ab6705db2d9fc715d4bbf1d8652d97728c8f49e1203dacb2b02849c872d5a669",
+  "title": "En las orillas del Sar",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 124 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "facundo": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 310,
+  "sha256": "1a7f196f83fd04ff6cb8fff0ff0100ffb09eaebb86448566181eec6f5ca6e796",
+  "title": "Facundo",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 310 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.625 in)."
+  ]
+ },
+ "fuente-ovejuna": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 118,
+  "sha256": "bae2333b457d437e5407122eba514d677b9cc2dc968e26285550aa11210f1da4",
+  "title": "Fuente Ovejuna",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 118 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "la-edad-de-oro": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 210,
+  "sha256": "8b9e747fd9745ee408aef37b3b6d202e5818b63d0d8fc28e2cba39bc39f08b13",
+  "title": "La Edad de Oro",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 210 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "la-fontana-de-oro": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 426,
+  "sha256": "b4e0350ac33c5ae028aca0d2a0cb640bbae6db93760fe9b1a3a8ac0c33cc24b8",
+  "title": "La Fontana de Oro",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 426 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.625 in)."
+  ]
+ },
+ "la-gaviota": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 322,
+  "sha256": "201cd87c18da7b562a9d294c26b9ba17c8bee95b38c637e460032b1838a8592e",
+  "title": "La gaviota",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 322 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.625 in)."
+  ]
+ },
+ "la-regenta": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 802,
+  "sha256": "9a1c8bc3a57361b8d41c9acb22a1f72cebc0cf708d1d0846ed12019c4805901e",
+  "title": "La Regenta",
+  "trim": "6\" × 9\" (US Trade)",
+  "warnings": [
+   "info: 802 pages at 6\" × 9\" (US Trade). Inside margin 0.875 in (KDP minimum for this page count: 0.875 in)."
+  ]
+ },
+ "las-fuerzas-extranas": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 164,
+  "sha256": "da37a7efa00f69f281b60e2d63194659de45de996ec5b09b53c521a493001392",
+  "title": "Las fuerzas extrañas",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 164 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "lazarillo-de-tormes": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 72,
+  "sha256": "3b44675d372f7bdfda9b0a146d4d8a6e39b83c211685aa9050d1fcccefd08120",
+  "title": "La vida de Lazarillo de Tormes",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 72 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "leyendas-y-rimas": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 330,
+  "sha256": "e1c7965d4a4b87c0a7d58ffc7f5032c36fe3209b6a47ba7c8e13527f339f844a",
+  "title": "Obras escogidas",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 330 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.625 in)."
+  ]
+ },
+ "los-pazos-de-ulloa": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 282,
+  "sha256": "22e8f6cb452e5d81ddd64913000eab67168b89741abc5db9623ea26e3fadc91c",
+  "title": "Los pazos de Ulloa",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 282 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "marianela": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 186,
+  "sha256": "e9680b6ad8124a2a68a171e9310c5432cc42a6328a3112b5020b18465029dabd",
+  "title": "Marianela",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 186 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "miau": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 328,
+  "sha256": "faa36fa0120e049a7d921bd03529557cb185540ac194a9fc925ef2028acf6f67",
+  "title": "Miau",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 328 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.625 in)."
+  ]
+ },
+ "niebla": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 234,
+  "sha256": "319f6625c447f653b63eed183bca4c18737f3aa29b63bce5429d31a84d989abc",
+  "title": "Niebla",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 234 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "pepita-jimenez": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 164,
+  "sha256": "97c7541b692c504a4a9d55bfbe411f5493c44d10c9f0711dea7203955b224ba3",
+  "title": "Pepita Jiménez",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 164 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "prosas-profanas": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 92,
+  "sha256": "838fc17eca78c32ee46caf13787010927bdf8743235327cda1817a5042209b5a",
+  "title": "Prosas profanas y otros poemas",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 92 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.375 in)."
+  ]
+ },
+ "sab": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 184,
+  "sha256": "45e147719de489a1aa6c74b97a46ffabba227cbfea22301479f0360431ce3ded",
+  "title": "Sab",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 184 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "su-unico-hijo": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 266,
+  "sha256": "408a7a908f879828c9066815af7ae986aa0797b18784a4d1f9ade030a0d00ae7",
+  "title": "Su único hijo",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 266 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "torquemada-en-la-hoguera": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 244,
+  "sha256": "bb7327e9e08a252db0ae9de0f554b7255ddb7d667745f1c1c3169e90c5fb09cc",
+  "title": "Torquemada en la hoguera",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 244 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "tradiciones-peruanas": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 182,
+  "sha256": "0af405b1e0de020fa7ba01d5f9838a4d605bc2fb617f16af38b7de8abc60e990",
+  "title": "Tradiciones peruanas",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 182 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "trafalgar": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 178,
+  "sha256": "f68b73eaf1b7eb44c2132eff50f680b2146b241c203ebb4948e83b51706522ba",
+  "title": "Trafalgar",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 178 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ },
+ "tristana": {
+  "ace": true,
+  "audit": true,
+  "epubcheck": true,
+  "issues": [],
+  "pages": 188,
+  "sha256": "e78088f8e2d588f34bb2d1e67ab6cc2413a6bce19d429d47efabbb66e07f25e8",
+  "title": "Tristana",
+  "trim": "5.5\" × 8.5\" (Digest)",
+  "warnings": [
+   "info: 188 pages at 5.5\" × 8.5\" (Digest). Inside margin 0.75 in (KDP minimum for this page count: 0.5 in)."
+  ]
+ }
+}
