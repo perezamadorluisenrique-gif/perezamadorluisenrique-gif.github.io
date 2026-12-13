@@ -1,0 +1,368 @@
+{
+ "site": "https://perezamadorluisenrique-gif.github.io",
+ "works": [
+  {
+   "slug": "lazarillo-de-tormes",
+   "pg": 320,
+   "title": "La vida de Lazarillo de Tormes",
+   "author": "Anónimo",
+   "years": "siglo XVI",
+   "year": 1554,
+   "summary": "Lázaro cuenta cómo pasó de niño pobre a pregonero de Toledo sirviendo a ciegos, clérigos y escuderos. Con él nace la novela picaresca.",
+   "genre": "Novela picaresca"
+  },
+  {
+   "slug": "cuentos-de-amor-de-locura-y-de-muerte",
+   "pg": 13507,
+   "title": "Cuentos de amor de locura y de muerte",
+   "author": "Horacio Quiroga",
+   "years": "1878–1937",
+   "year": 1917,
+   "summary": "Dieciocho cuentos de Quiroga, entre ellos «La gallina degollada» y «El almohadón de pluma», donde el amor y la selva acaban en locura o en muerte.",
+   "split": "h1",
+   "genre": "Cuentos"
+  },
+  {
+   "slug": "marianela",
+   "pg": 17340,
+   "title": "Marianela",
+   "author": "Benito Pérez Galdós",
+   "years": "1843–1920",
+   "year": 1878,
+   "summary": "Una muchacha fea y bondadosa guía a un joven ciego por las minas de Socartes; cuando él recobra la vista, su mundo cambia para siempre.",
+   "genre": "Novela"
+  },
+  {
+   "slug": "pepita-jimenez",
+   "pg": 17223,
+   "title": "Pepita Jiménez",
+   "author": "Juan Valera",
+   "years": "1824–1905",
+   "year": 1874,
+   "summary": "Un seminarista a punto de ordenarse se enamora de una joven viuda andaluza, y su fe y su deseo se enfrentan en cartas y diario.",
+   "genre": "Novela",
+   "rename": {
+    "^Capítulo I$": "Primera parte: cartas de mi sobrino",
+    "^Capítulo II$": "Segunda parte: paralipómenos",
+    "^Capítulo III$": "Tercera parte: epílogo"
+   },
+   "skip": "^(juan valera|capítulos:?.*|índice)$"
+  },
+  {
+   "slug": "torquemada-en-la-hoguera",
+   "pg": 15206,
+   "title": "Torquemada en la hoguera",
+   "author": "Benito Pérez Galdós",
+   "years": "1843–1920",
+   "year": 1889,
+   "summary": "El usurero Francisco Torquemada ve enfermar a su hijo y descubre, a su pesar, que el dinero no lo compra todo.",
+   "split": "h3",
+   "genre": "Novela corta"
+  },
+  {
+   "slug": "azul",
+   "pg": 52894,
+   "title": "Azul...",
+   "author": "Rubén Darío",
+   "years": "1867–1916",
+   "year": 1888,
+   "summary": "El libro que inició el modernismo: cuentos y poemas en prosa de Rubén Darío, como «El rey burgués» y «La ninfa».",
+   "genre": "Cuentos y poemas"
+  },
+  {
+   "slug": "prosas-profanas",
+   "pg": 47650,
+   "title": "Prosas profanas y otros poemas",
+   "author": "Rubén Darío",
+   "years": "1867–1916",
+   "year": 1896,
+   "summary": "Poemas de Darío con princesas, cisnes y jardines, entre ellos «Sonatina» y «Era un aire suave», que renovaron el verso en español.",
+   "verse": true,
+   "genre": "Poesía"
+  },
+  {
+   "slug": "cantos-de-vida-y-esperanza",
+   "pg": 50341,
+   "title": "Cantos de vida y esperanza",
+   "author": "Rubén Darío",
+   "years": "1867–1916",
+   "year": 1905,
+   "summary": "Poesía de la madurez de Darío: «Salutación del optimista», «Los tres Reyes Magos» y «Lo fatal», con la preocupación por el destino de la América hispana.",
+   "verse": true,
+   "genre": "Poesía"
+  },
+  {
+   "slug": "en-las-orillas-del-sar",
+   "pg": 70984,
+   "title": "En las orillas del Sar",
+   "author": "Rosalía de Castro",
+   "years": "1837–1885",
+   "year": 1884,
+   "summary": "El último libro de poemas de Rosalía de Castro, escrito en castellano: melancolía, paisaje gallego y reflexión sobre la muerte.",
+   "verse": true,
+   "genre": "Poesía",
+   "skip": "^([\\\\* ]+|rosalía.*|índice)$"
+  },
+  {
+   "slug": "el-senor-y-lo-demas-son-cuentos",
+   "pg": 62361,
+   "title": "El Señor y lo demás, son cuentos",
+   "author": "Leopoldo Alas, «Clarín»",
+   "years": "1852–1901",
+   "year": 1893,
+   "summary": "Cuentos de Clarín de ironía y ternura, de «El Señor» a historias de curas, mendigos y soñadores de provincias.",
+   "genre": "Cuentos"
+  },
+  {
+   "slug": "su-unico-hijo",
+   "pg": 17341,
+   "title": "Su único hijo",
+   "author": "Leopoldo Alas, «Clarín»",
+   "years": "1852–1901",
+   "year": 1891,
+   "summary": "Bonifacio Reyes, un hombre sin voluntad, se enamora de una soprano y descubre la paternidad en la Vetusta de Clarín.",
+   "genre": "Novela"
+  },
+  {
+   "slug": "el-si-de-las-ninas",
+   "pg": 50027,
+   "title": "El sí de las niñas",
+   "author": "Leandro Fernández de Moratín",
+   "years": "1760–1828",
+   "year": 1806,
+   "summary": "Comedia sobre los matrimonios concertados: una joven de dieciséis años debe casarse con un hombre mayor, pero ama a otro.",
+   "genre": "Teatro"
+  },
+  {
+   "slug": "fuente-ovejuna",
+   "pg": 60198,
+   "title": "Fuente Ovejuna",
+   "author": "Lope de Vega",
+   "years": "1562–1635",
+   "year": 1619,
+   "summary": "Un pueblo entero responde «Fuenteovejuna lo hizo» cuando el rey investiga la muerte de un comendador tirano.",
+   "verse": true,
+   "genre": "Teatro",
+   "skip": "^(comedia famosa.*|índice|indice|notas)$",
+   "rename": {
+    "(?i) de fuente ovejuna$": ""
+   },
+   "verse_p": true
+  },
+  {
+   "slug": "el-buscon",
+   "pg": 32315,
+   "title": "La vida del Buscón",
+   "author": "Francisco de Quevedo",
+   "years": "1580–1645",
+   "year": 1626,
+   "summary": "Pablos de Segovia, hijo de un barbero y una hechicera, intenta ascender socialmente con engaños y tropiezos en la novela picaresca más ácida.",
+   "genre": "Novela picaresca",
+   "para_re": "^(\\**)(cap[ií]tulo|libro)\\b"
+  },
+  {
+   "slug": "tradiciones-peruanas",
+   "pg": 21282,
+   "title": "Tradiciones peruanas",
+   "author": "Ricardo Palma",
+   "years": "1833–1919",
+   "year": 1872,
+   "summary": "Relatos breves y socarrones de Ricardo Palma sobre la historia del Perú, de la Colonia a la República.",
+   "genre": "Relatos"
+  },
+  {
+   "slug": "ariel",
+   "pg": 22899,
+   "title": "Ariel",
+   "author": "José Enrique Rodó",
+   "years": "1871–1917",
+   "year": 1900,
+   "summary": "El ensayo que habla a la juventud americana sobre el cultivo del espíritu frente al utilitarismo, y que marcó el pensamiento hispanoamericano.",
+   "genre": "Ensayo"
+  },
+  {
+   "slug": "sab",
+   "pg": 75126,
+   "title": "Sab",
+   "author": "Gertrudis Gómez de Avellaneda",
+   "years": "1814–1873",
+   "year": 1841,
+   "summary": "Novela antiesclavista cubana: un esclavo mulato ama en silencio a la hija de su amo y se enfrenta a las injusticias de su tiempo.",
+   "genre": "Novela",
+   "split": "h3",
+   "skip": "^(gertrudis.*|índice)$"
+  },
+  {
+   "slug": "miau",
+   "pg": 52392,
+   "title": "Miau",
+   "author": "Benito Pérez Galdós",
+   "years": "1843–1920",
+   "year": 1888,
+   "summary": "Ramón Villaamil, un empleado cesante, y su familia sobreviven con dignidad y obsesión burocrática en el Madrid de finales del siglo XIX.",
+   "genre": "Novela"
+  },
+  {
+   "slug": "la-gaviota",
+   "pg": 23600,
+   "title": "La gaviota",
+   "author": "Fernán Caballero",
+   "years": "1796–1877",
+   "year": 1849,
+   "summary": "Marisalada, hija de un pescador, se convierte en cantante de ópera y pierde, con la fama, el cariño de su pueblo andaluz.",
+   "split": "h3",
+   "genre": "Novela"
+  },
+  {
+   "slug": "tristana",
+   "pg": 66979,
+   "title": "Tristana",
+   "author": "Benito Pérez Galdós",
+   "years": "1843–1920",
+   "year": 1892,
+   "summary": "Una joven huérfana, tutelada y seducida por don Lope, lucha por su independencia en el Madrid de la Restauración.",
+   "genre": "Novela"
+  },
+  {
+   "slug": "abel-sanchez",
+   "pg": 44512,
+   "title": "Abel Sánchez",
+   "author": "Miguel de Unamuno",
+   "years": "1864–1936",
+   "year": 1917,
+   "summary": "Joaquín Monegro envidia en secreto a su amigo Abel, el pintor admirado, y la envidia lo devora a lo largo de la vida.",
+   "genre": "Novela"
+  },
+  {
+   "slug": "niebla",
+   "pg": 49836,
+   "title": "Niebla",
+   "author": "Miguel de Unamuno",
+   "years": "1864–1936",
+   "year": 1914,
+   "summary": "Augusto Pérez, un personaje de ficción, se rebela contra su autor, y Unamuno inventa la «nivola».",
+   "genre": "Novela"
+  },
+  {
+   "slug": "los-pazos-de-ulloa",
+   "pg": 18005,
+   "title": "Los pazos de Ulloa",
+   "author": "Emilia Pardo Bazán",
+   "years": "1852–1921",
+   "year": 1886,
+   "summary": "Un joven sacerdote llega a un pazo gallego y descubre un mundo rural de violencia, caciquismo y pasiones.",
+   "genre": "Novela"
+  },
+  {
+   "slug": "facundo",
+   "pg": 33267,
+   "title": "Facundo",
+   "author": "Domingo Faustino Sarmiento",
+   "years": "1811–1888",
+   "year": 1845,
+   "summary": "Biografía de un caudillo riojano y ensayo sobre «civilización y barbarie» en la Argentina del siglo XIX.",
+   "genre": "Ensayo",
+   "split": "h3",
+   "skip": "^(d\\. ?f\\. sarmiento|domingo f\\. sarmiento|índice)$",
+   "replace": {
+    "☞": "→"
+   },
+   "replace_note": "El signo de la manita señaladora que usa el original se ha sustituido por una flecha, porque la tipografía de esta edición no puede imprimirlo."
+  },
+  {
+   "slug": "leyendas-y-rimas",
+   "pg": 53552,
+   "title": "Obras escogidas",
+   "author": "Gustavo Adolfo Bécquer",
+   "years": "1836–1870",
+   "year": 1912,
+   "summary": "Las Leyendas y las Rimas de Bécquer, de «Los ojos verdes» a «Volverán las oscuras golondrinas», en la edición de 1912.",
+   "genre": "Leyendas y poesía",
+   "split": "h2,h3",
+   "sub_re": "^(\\[p\\. ?\\d+\\])?[IVXLC]+\\.?$"
+  },
+  {
+   "slug": "las-fuerzas-extranas",
+   "pg": 65689,
+   "title": "Las fuerzas extrañas",
+   "author": "Leopoldo Lugones",
+   "years": "1874–1938",
+   "year": 1906,
+   "summary": "Cuentos fantásticos y de ciencia ficción de Lugones, incluidos «Yzur» y «La lluvia de fuego».",
+   "genre": "Cuentos",
+   "replace": {
+    "α": "alfa",
+    "β": "beta",
+    "γ": "gamma"
+   },
+   "replace_note": "Las letras griegas del original (alfa, beta y gamma) se han escrito con su nombre, porque la tipografía de esta edición no las incluye."
+  },
+  {
+   "slug": "el-clavo",
+   "pg": 67248,
+   "title": "El clavo",
+   "author": "Pedro Antonio de Alarcón",
+   "years": "1833–1891",
+   "year": 1853,
+   "summary": "Un crimen que se descubre por un clavo en una calavera: un relato de suspense que Alarcón escribió como novela breve.",
+   "genre": "Novela corta"
+  },
+  {
+   "slug": "la-regenta",
+   "pg": 17073,
+   "title": "La Regenta",
+   "author": "Leopoldo Alas, «Clarín»",
+   "years": "1852–1901",
+   "year": 1885,
+   "summary": "Ana Ozores, casada con el exregente de Vetusta, se debate entre el aburrimiento, el magistral y el seductor local en la gran novela realista.",
+   "genre": "Novela",
+   "trim": "6x9"
+  },
+  {
+   "slug": "don-quijote",
+   "pg": 2000,
+   "title": "Don Quijote de la Mancha",
+   "author": "Miguel de Cervantes",
+   "years": "1547–1616",
+   "year": 1605,
+   "summary": "El hidalgo que enloquece de leer libros de caballerías y sale a enderezar entuertos con su escudero Sancho Panza.",
+   "genre": "Novela",
+   "split": "h2,h3",
+   "skip": "^(por miguel de cervantes.*|índice)$",
+   "trim": "8x10"
+  },
+  {
+   "slug": "la-edad-de-oro",
+   "pg": 19898,
+   "title": "La Edad de Oro",
+   "author": "José Martí",
+   "years": "1853–1895",
+   "year": 1889,
+   "summary": "La revista para niños que José Martí escribió en 1889: cuentos, poemas y lecciones, desde «Meñique» hasta «Los zapaticos de rosa».",
+   "genre": "Literatura infantil"
+  },
+  {
+   "slug": "trafalgar",
+   "pg": 16961,
+   "title": "Trafalgar",
+   "author": "Benito Pérez Galdós",
+   "years": "1843–1920",
+   "year": 1873,
+   "summary": "Gabriel, un niño de Cádiz, vive la batalla de Trafalgar a bordo de un navío: el primero de los Episodios nacionales.",
+   "genre": "Novela",
+   "skip": "^(enrique y arturo.*|edición ilustrada.*|índice)$"
+  },
+  {
+   "slug": "la-fontana-de-oro",
+   "pg": 11070,
+   "title": "La Fontana de Oro",
+   "author": "Benito Pérez Galdós",
+   "years": "1843–1920",
+   "year": 1870,
+   "summary": "Madrid, 1822: un joven llega de provincias y se ve atrapado entre liberales y absolutistas en la primera novela de Galdós.",
+   "genre": "Novela",
+   "split": "h1",
+   "skip": "^(la fontana de oro|madrid 1821|b\\. ?p\\. ?g\\.?|índice|indice)$"
+  }
+ ]
+}

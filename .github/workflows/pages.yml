@@ -37,6 +37,8 @@ jobs:
         run: node plugin-inspector/pages.mjs --out "$RUNNER_TEMP/pi" --limit 50 --min 50
       - name: IndexNow (dry run)
         run: node plugin-inspector/indexnow.mjs --site "$RUNNER_TEMP/pi" --dry-run || true
+      - name: Clásicos pages (dry run)
+        run: node clasicos/pages.mjs --out "$RUNNER_TEMP/site"
       - name: Badge generator smoke test (25 plugins)
         run: node plugin-inspector/badges.js --out "$RUNNER_TEMP/badge" --limit 25
 
@@ -74,12 +76,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node plugin-inspector/pages.mjs --out _site --limit 2000 --min 1800
+      # Public-domain classics in Spanish: pages, EPUB and PDF files (built offline, committed in clasicos/).
+      - name: Build the Clásicos pages
+        run: node clasicos/pages.mjs --out _site
       # The URLs the live sitemaps list today, so the daily run can tell IndexNow only what is new.
       - name: Remember the URLs listed before this deploy
         run: |
           base=https://perezamadorluisenrique-gif.github.io
           : > "$RUNNER_TEMP/prev-urls.txt"
-          for s in sitemap.xml plugin-inspector/p/sitemap.xml; do
+          for s in sitemap.xml plugin-inspector/p/sitemap.xml clasicos/sitemap.xml; do
             curl -fsS "$base/$s" 2>/dev/null | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' >> "$RUNNER_TEMP/prev-urls.txt" || true
           done
           wc -l "$RUNNER_TEMP/prev-urls.txt"
