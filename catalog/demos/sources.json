@@ -23,5 +23,10 @@
     "repo": "folder-counts",
     "commit": "816d8dd12dce",
     "bytes": 47817
+  },
+  "dataview-to-bases": {
+    "repo": "dataview-to-bases",
+    "commit": "8ac0f6efb0d0",
+    "bytes": 34621
   }
 }
