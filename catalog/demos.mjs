@@ -72,6 +72,31 @@ export const DEMOS = {
 		],
 		custom: (l, lang, d) => `<div class="demo"><div class="ctl">${d.controls(lang).join('')}</div><div class="cols">${area('in', lang === 'es' ? 'Archivos (ruta y tamaño)' : 'Files (path and size)', d.sample[lang])}<div class="area"><span class="lbl">${lang === 'es' ? 'Resultado' : 'Result'}</span><div id="tree" class="tree" aria-live="polite"></div></div></div></div>`,
 	},
+	'dataview-to-bases': {
+		en: { title: 'Convert Dataview to Bases: free online converter', desc: 'Paste a Dataview query (TABLE, LIST, WHERE, SORT, GROUP BY) and get the Obsidian Bases block to replace it, with what to check and, when Bases cannot do it, why and what to do.', lead: 'Paste a Dataview query and copy the Bases block that replaces it. When Bases cannot show the same thing, you see why and what to do instead.' },
+		es: { title: 'Convertir Dataview a Bases: conversor gratis en línea', desc: 'Pega una consulta Dataview (TABLE, LIST, WHERE, SORT, GROUP BY) y obtén el bloque de Bases de Obsidian que la sustituye, con qué revisar y, si Bases no puede, por qué y qué hacer.', lead: 'Pega una consulta Dataview y copia el bloque de Bases que la sustituye. Si Bases no puede mostrar lo mismo, ves por qué y qué hacer.' },
+		examples: [
+			['Books by rating', 'Libros por nota', 'TABLE author, rating AS "Rating"\nFROM "Books"\nWHERE rating >= 4\nSORT rating DESC\nLIMIT 10'],
+			['Projects due this week', 'Proyectos que vencen esta semana', 'TABLE due, status\nFROM #project\nWHERE due <= date(today) + dur(7 days) AND status != "done"\nSORT due ASC'],
+			['Pages per author', 'Páginas por autor', 'TABLE length(rows) AS "Books", sum(rows.pages) AS "Pages"\nFROM "Books"\nGROUP BY author'],
+			['Open tasks (not convertible)', 'Tareas abiertas (no convertible)', 'TASK FROM "Projects"\nWHERE !completed'],
+		],
+		custom: (l, lang, d) => {
+			const es = lang === 'es';
+			const opts = [`<option value="">${es ? 'Elige un ejemplo' : 'Pick an example'}</option>`, ...d.examples.map(([en, sp, q]) => `<option value="${esc(q)}">${esc(es ? sp : en)}</option>`)].join('');
+			const status = es
+				? { empty: 'Pega una consulta Dataview.', full: 'Convertida: Bases muestra lo mismo.', partly: 'Convertida, con algo que revisar (abajo).', none: 'No se puede convertir: Bases no lo expresa.' }
+				: { empty: 'Paste a Dataview query.', full: 'Converted: Bases shows the same notes.', partly: 'Converted, with something to check (below).', none: 'Not converted: Bases cannot express it.' };
+			const data = Object.entries(status).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
+			return `<div class="demo"><div class="ctl"><label>${es ? 'Ejemplos' : 'Examples'} <select id="ex">${opts}</select></label></div>`
+				+ `<div class="cols">${area('in', es ? 'Consulta Dataview' : 'Dataview query', d.examples[0][2])}`
+				+ `<div class="area"><span class="lbl" id="outl">${es ? 'Bloque de Bases (pégalo en tu nota)' : 'Bases block (paste it into your note)'}</span><pre id="out" class="out" role="region" tabindex="0" aria-labelledby="outl"></pre>${copyBtn(l)}</div></div>`
+				+ `<p id="status" class="status" role="status"${data}></p>`
+				+ `<p id="notesl" class="lbl" data-check="${esc(es ? 'Qué revisar (en inglés, como en el plugin):' : 'What to check:')}" data-why="${esc(es ? 'Por qué (en inglés, como en el plugin):' : 'Why:')}" data-todo="${esc(es ? 'Qué hacer:' : 'What to do:')}" hidden></p><ul id="notes" class="notes"></ul>`
+				+ `<p class="actions"><a class="btn" href="obsidian://show-plugin?id=dataview-to-bases">${es ? 'Convierte todo tu vault con el plugin' : 'Convert your whole vault with the plugin'}</a></p>`
+				+ `<p class="hint">${es ? 'El plugin gratis convierte la consulta donde está el cursor o todas las de una nota, y hace un informe de todo el vault con lo que se puede convertir. El botón abre Obsidian en la ficha del plugin.' : 'The free plugin converts the query at the cursor or every query in a note, and writes a report of every query in your vault and whether it converts. The button opens Obsidian on the plugin’s page.'}</p></div>`;
+		},
+	},
 };
 
 export function hasDemo(slug) {
