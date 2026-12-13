@@ -13,6 +13,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { head, footFor, esc, SITE } from '../catalog/build.mjs';
 import * as guide from './abandoned.mjs';
+import * as state from './state.mjs';
 
 const require = createRequire(import.meta.url);
 const I = require('./inspect.js');
@@ -119,7 +120,7 @@ export function renderIndex(rows, asOf) {
 	let h = head({ title, description, canonical: BASE, image: `${SITE}/catalog/og-default.png`, jsonld });
 	h += `<nav class="crumbs" aria-label="Breadcrumb"><a href="/plugin-inspector/">Plugin Inspector</a></nav>
 <h1>Most downloaded Obsidian plugins</h1>
-<p class="lead">Downloads, rank and version history of the ${rows.length} most downloaded community plugins. Data from the official directory as of ${esc(asOf)}. For any other plugin, use the <a href="/plugin-inspector/">Plugin Inspector</a>. Relying on a plugin that has not had a release in a while? Read <a href="/plugin-inspector/abandoned/">how to tell if an Obsidian plugin is abandoned</a>.</p>
+<p class="lead">Downloads, rank and version history of the ${rows.length} most downloaded community plugins. Data from the official directory as of ${esc(asOf)}. For any other plugin, use the <a href="/plugin-inspector/">Plugin Inspector</a>. Relying on a plugin that has not had a release in a while? Read <a href="/plugin-inspector/abandoned/">how to tell if an Obsidian plugin is abandoned</a>, or the <a href="/plugin-inspector/state-2026/">State of Obsidian plugins report</a>.</p>
 <ol class="related">
 ${rows.map((r) => `<li><a href="/plugin-inspector/p/${encodeURIComponent(r.plugin.id)}/">${esc(r.plugin.name)}</a>: ${esc(I.formatNumber(r.downloads))} downloads</li>`).join('\n')}
 </ol>
@@ -133,7 +134,7 @@ export function renderSitemap(urls, date) {
 
 // Writes the pages, the index and p/sitemap.xml under <out>/plugin-inspector/p/. Returns the page count.
 // `guide`, when given, is {rows, total} from abandoned.mjs buildRows: its two pages are written and listed in the sitemap.
-export function generate({ plugins, stats, out, limit = 500, now = Date.now(), date = new Date(now).toISOString().slice(0, 10), guide: guideData = null }) {
+export function generate({ plugins, stats, out, limit = 500, now = Date.now(), date = new Date(now).toISOString().slice(0, 10), guide: guideData = null, state: stateReport = null }) {
 	plugins = plugins.map((p) => (BANNED.test(String(p.description || '')) ? { ...p, description: '' } : p));
 	const rk = I.ranks(stats);
 	const top = I.topPlugins(plugins, stats, limit, SAFE_ID);
@@ -156,6 +157,7 @@ export function generate({ plugins, stats, out, limit = 500, now = Date.now(), d
 	}
 	fs.writeFileSync(path.join(root, 'index.html'), renderIndex(top, date));
 	if (guideData) urls.push(...guide.writePages({ out, data: { ...guideData, asOf: date, pageIds: ids } }));
+	if (stateReport) urls.push(...state.writePages({ out, report: stateReport }));
 	fs.writeFileSync(path.join(root, 'sitemap.xml'), renderSitemap(urls, date));
 	// robots.txt is written by the catalog build; a second Sitemap line points crawlers at ours.
 	const robots = path.join(out, 'robots.txt');
@@ -168,7 +170,7 @@ export function generate({ plugins, stats, out, limit = 500, now = Date.now(), d
 }
 
 // Same static checks as catalog/build.mjs: what a crawler or Lighthouse would flag.
-export function validate(out) {
+export function validate(out, stateReport = null) {
 	const errs = [];
 	const root = path.join(out, 'plugin-inspector', 'p');
 	const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
@@ -199,7 +201,10 @@ export function validate(out) {
 	}
 	const guideFiles = [path.join(out, 'plugin-inspector', 'abandoned', 'index.html'), path.join(out, 'plugin-inspector', 'es', 'abandonados', 'index.html')];
 	if (guideFiles.some((g) => fs.existsSync(g))) errs.push(...guide.validate(out, sitemap));
-	return { pages: files.length + (guideFiles.some((g) => fs.existsSync(g)) ? 2 : 0), errors: errs };
+	const stateFiles = [path.join(out, 'plugin-inspector', 'state-2026', 'index.html'), path.join(out, 'plugin-inspector', 'es', 'estado-2026', 'index.html')];
+	const hasState = stateFiles.some((g) => fs.existsSync(g));
+	if (hasState) errs.push(...state.validate(out, sitemap, stateReport));
+	return { pages: files.length + (guideFiles.some((g) => fs.existsSync(g)) ? 2 : 0) + (hasState ? 2 : 0), errors: errs };
 }
 
 async function main(argv) {
@@ -217,7 +222,7 @@ async function main(argv) {
 		if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
 		return r.json();
 	};
-	const [plugins, stats] = await Promise.all([get('community-plugins.json'), get('community-plugin-stats.json')]);
+	const [plugins, stats, themes] = await Promise.all([get('community-plugins.json'), get('community-plugin-stats.json'), get('community-css-themes.json')]);
 	const now = Date.now();
 	let guideData = null;
 	if (!argv.includes('--no-guide')) {
@@ -228,8 +233,14 @@ async function main(argv) {
 		const unknown = guideData.rows.filter((r) => r.archived === undefined).length;
 		if (unknown) console.log(`guide: ${unknown} of ${guideData.rows.length} repositories could not be read from GitHub`);
 	}
-	const n = generate({ plugins, stats, out: path.resolve(out), limit: Number(arg('--limit', 500)), now, guide: guideData });
-	const v = validate(path.resolve(out));
+	let stateReport = null;
+	if (!argv.includes('--no-state')) {
+		const baseline = await state.fetchBaseline({ token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN });
+		if (!baseline) console.log('state: no snapshot from the start of the year; new and growth sections left out');
+		stateReport = state.computeReport({ plugins, stats, themes, baseline, now });
+	}
+	const n = generate({ plugins, stats, out: path.resolve(out), limit: Number(arg('--limit', 500)), now, guide: guideData, state: stateReport });
+	const v = validate(path.resolve(out), stateReport);
 	console.log(`plugin pages: ${n} written, ${v.pages} validated, ${v.errors.length} problems`);
 	for (const e of v.errors.slice(0, 30)) console.log('  ' + e);
 	return v.errors.length || n < Number(arg('--min', 1)) ? 1 : 0;

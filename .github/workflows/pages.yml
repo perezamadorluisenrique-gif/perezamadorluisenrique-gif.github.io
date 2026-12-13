@@ -135,6 +135,8 @@ jobs:
               && curl -fsS "$base/plugin-inspector/badge/" | grep -q "Add the Plugin Inspector badge" \
               && curl -fsS "$base/plugin-inspector/abandoned/" | grep -q "How to tell if an Obsidian plugin is abandoned" \
               && curl -fsS "$base/plugin-inspector/es/abandonados/" | grep -q "Cómo saber si un plugin de Obsidian" \
+              && curl -fsS "$base/plugin-inspector/state-2026/" | grep -q "State of Obsidian plugins" \
+              && curl -fsS "$base/plugin-inspector/es/estado-2026/" | grep -q "Estado de los plugins de Obsidian" \
               && curl -fsS "$base/de6a22f9926dac602e2f1265b34de882.txt" | grep -q "de6a22f9926dac602e2f1265b34de882" \
               && curl -fsS "$base/catalog/alternatives/" | grep -q "alternatives" \
               && curl -fsS "$base/catalog/" | grep -q "Free tools by Hidden Problems Lab" \
