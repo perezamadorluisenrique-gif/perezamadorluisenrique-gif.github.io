@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder Counts: demo en vivo</title>
+<meta name="description" content="Escribe unas rutas de archivos y mira cómo Folder Counts suma notas, archivos o tamaño de cada carpeta, con o sin subcarpetas y dejando fuera las carpetas excluidas.">
+<link rel="canonical" href="https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/demo/">
+<link rel="alternate" hreflang="es" href="https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/demo/">
+<link rel="alternate" hreflang="en" href="https://perezamadorluisenrique-gif.github.io/catalog/folder-counts/demo/">
+<link rel="alternate" hreflang="x-default" href="https://perezamadorluisenrique-gif.github.io/catalog/folder-counts/demo/">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hidden Problems Lab">
+<meta property="og:title" content="Folder Counts: demo en vivo">
+<meta property="og:description" content="Escribe unas rutas de archivos y mira cómo Folder Counts suma notas, archivos o tamaño de cada carpeta, con o sin subcarpetas y dejando fuera las carpetas excluidas.">
+<meta property="og:url" content="https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/demo/">
+<meta property="og:image" content="https://perezamadorluisenrique-gif.github.io/catalog/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M22 22 L27 27' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/catalog/catalog.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Folder Counts: demo en vivo","description":"Escribe unas rutas de archivos y mira cómo Folder Counts suma notas, archivos o tamaño de cada carpeta, con o sin subcarpetas y dejando fuera las carpetas excluidas.","url":"https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/demo/","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isBasedOn":"https://github.com/perezamadorluisenrique-gif/folder-counts","author":{"@type":"Organization","name":"Hidden Problems Lab","url":"https://perezamadorluisenrique-gif.github.io/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Catálogo","item":"https://perezamadorluisenrique-gif.github.io/catalog/es/"},{"@type":"ListItem","position":2,"name":"Folder Counts","item":"https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/"},{"@type":"ListItem","position":3,"name":"Pruébalo en el navegador","item":"https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/demo/"}]}]</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Hidden Problems Lab</a><nav aria-label="Principal"><a href="/catalog/es/">Catálogo</a><a href="/plugin-inspector/">Plugin Inspector</a><a href="/catalog/folder-counts/demo/" hreflang="en" lang="en">Español</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="https://perezamadorluisenrique-gif.github.io/catalog/es/">Catálogo</a> <span aria-hidden="true">/</span> <a href="https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/">Folder Counts</a></nav>
+<p class="eyebrow">Pruébalo en el navegador</p>
+<h1>Folder Counts</h1>
+<p class="lead">Edita la lista de archivos (una ruta por línea, tamaño en bytes opcional) y mira cambiar el número junto a cada carpeta.</p>
+<p class="actions"><a class="btn" href="https://community.obsidian.md/plugins/folder-counts" rel="noopener">Instalar en Obsidian</a> <a class="btn alt" href="https://perezamadorluisenrique-gif.github.io/catalog/es/folder-counts/">Sobre este plugin</a></p>
+<div class="demo"><div class="ctl"><label>Contar <select id="mode"><option value="notes" selected>Notas (.md)</option><option value="files">Todos los archivos</option><option value="size">Tamaño</option></select></label><label class="check"><input type="checkbox" id="recursive" checked> Incluir subcarpetas</label><label>Carpetas excluidas (separadas por comas) <input id="skip" type="text" class="txt" value="" placeholder="Archivo"></label></div><div class="cols"><label class="area">Archivos (ruta y tamaño)<textarea id="in" rows="12" spellcheck="false">Proyectos/Plan.md 2400
+Proyectos/Presupuesto.md 1800
+Proyectos/Ideas/Una.md 900
+Proyectos/Ideas/Otra.md 700
+Proyectos/Ideas/boceto.png 90000
+Diario/2026-11-01.md 500
+Diario/2026-11-02.md 650
+Archivo/Viejo/Notas.md 3000
+Leeme.md 300</textarea></label><div class="area"><span class="lbl">Resultado</span><div id="tree" class="tree" aria-live="polite"></div></div></div></div><p class="note">Esto ejecuta el código del propio plugin en esta página. Lo que escribes no sale de tu navegador. La demo muestra el núcleo del plugin; el plugin hace esto dentro de tus notas, mientras trabajas.</p>
+<script src="/catalog/demos/folder-counts.js" defer></script>
+</main>
+<footer><p>Todo este catálogo es gratuito y de código abierto. Las páginas se generan a partir del README y el manifiesto de cada producto, así que coinciden con la última versión.</p><p><a href="/catalog/es/">Todos los productos</a> · <a href="/">Hidden Problems Lab</a></p></footer>
+</body>
+</html>

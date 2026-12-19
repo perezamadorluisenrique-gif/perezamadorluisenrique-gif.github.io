@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert Dataview to Bases: free online converter</title>
+<meta name="description" content="Paste a Dataview query (TABLE, LIST, WHERE, SORT, GROUP BY) and get the Obsidian Bases block to replace it, with what to check and, when Bases cannot do it, why and what to do.">
+<link rel="canonical" href="https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/demo/">
+<link rel="alternate" hreflang="en" href="https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/demo/">
+<link rel="alternate" hreflang="es" href="https://perezamadorluisenrique-gif.github.io/catalog/es/dataview-to-bases/demo/">
+<link rel="alternate" hreflang="x-default" href="https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/demo/">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hidden Problems Lab">
+<meta property="og:title" content="Convert Dataview to Bases: free online converter">
+<meta property="og:description" content="Paste a Dataview query (TABLE, LIST, WHERE, SORT, GROUP BY) and get the Obsidian Bases block to replace it, with what to check and, when Bases cannot do it, why and what to do.">
+<meta property="og:url" content="https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/demo/">
+<meta property="og:image" content="https://perezamadorluisenrique-gif.github.io/catalog/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M22 22 L27 27' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/catalog/catalog.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Convert Dataview to Bases: free online converter","description":"Paste a Dataview query (TABLE, LIST, WHERE, SORT, GROUP BY) and get the Obsidian Bases block to replace it, with what to check and, when Bases cannot do it, why and what to do.","url":"https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/demo/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isBasedOn":"https://github.com/perezamadorluisenrique-gif/dataview-to-bases","author":{"@type":"Organization","name":"Hidden Problems Lab","url":"https://perezamadorluisenrique-gif.github.io/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Catalog","item":"https://perezamadorluisenrique-gif.github.io/catalog/"},{"@type":"ListItem","position":2,"name":"Dataview to Bases","item":"https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/"},{"@type":"ListItem","position":3,"name":"Try it in your browser","item":"https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/demo/"}]}]</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Hidden Problems Lab</a><nav aria-label="Main"><a href="/catalog/">Catalog</a><a href="/plugin-inspector/">Plugin Inspector</a><a href="/catalog/es/dataview-to-bases/demo/" hreflang="es" lang="es">English</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://perezamadorluisenrique-gif.github.io/catalog/">Catalog</a> <span aria-hidden="true">/</span> <a href="https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/">Dataview to Bases</a></nav>
+<p class="eyebrow">Try it in your browser</p>
+<h1>Convert Dataview to Bases</h1>
+<p class="lead">Paste a Dataview query and copy the Bases block that replaces it. When Bases cannot show the same thing, you see why and what to do instead.</p>
+<p class="actions"><a class="btn" href="https://community.obsidian.md/plugins/dataview-to-bases" rel="noopener">Install it in Obsidian</a> <a class="btn alt" href="https://perezamadorluisenrique-gif.github.io/catalog/dataview-to-bases/">About this plugin</a></p>
+<div class="demo"><div class="ctl"><label>Examples <select id="ex"><option value="">Pick an example</option><option value="TABLE author, rating AS &quot;Rating&quot;
+FROM &quot;Books&quot;
+WHERE rating &gt;= 4
+SORT rating DESC
+LIMIT 10">Books by rating</option><option value="TABLE due, status
+FROM #project
+WHERE due &lt;= date(today) + dur(7 days) AND status != &quot;done&quot;
+SORT due ASC">Projects due this week</option><option value="TABLE length(rows) AS &quot;Books&quot;, sum(rows.pages) AS &quot;Pages&quot;
+FROM &quot;Books&quot;
+GROUP BY author">Pages per author</option><option value="TASK FROM &quot;Projects&quot;
+WHERE !completed">Open tasks (not convertible)</option></select></label></div><div class="cols"><label class="area">Dataview query<textarea id="in" rows="12" spellcheck="false">TABLE author, rating AS &quot;Rating&quot;
+FROM &quot;Books&quot;
+WHERE rating &gt;= 4
+SORT rating DESC
+LIMIT 10</textarea></label><div class="area"><span class="lbl" id="outl">Bases block (paste it into your note)</span><pre id="out" class="out" role="region" tabindex="0" aria-labelledby="outl"></pre><button type="button" id="copy" class="btn alt" data-done="Copied" data-fail="Select the text and copy it">Copy result</button></div></div><p id="status" class="status" role="status" data-empty="Paste a Dataview query." data-full="Converted: Bases shows the same notes." data-partly="Converted, with something to check (below)." data-none="Not converted: Bases cannot express it."></p><p id="notesl" class="lbl" data-check="What to check:" data-why="Why:" data-todo="What to do:" hidden></p><ul id="notes" class="notes"></ul><p class="actions"><a class="btn" href="obsidian://show-plugin?id=dataview-to-bases">Convert your whole vault with the plugin</a></p><p class="hint">The free plugin converts the query at the cursor or every query in a note, and writes a report of every query in your vault and whether it converts. The button opens Obsidian on the plugin’s page.</p></div><p class="note">This runs the plugin’s own code in this page. Nothing you type leaves your browser. The demo shows the core of the plugin; the plugin itself does this inside your notes, as you work.</p>
+<script src="/catalog/demos/dataview-to-bases.js" defer></script>
+</main>
+<footer><p>Everything in this catalog is free and open source. Pages are generated from each product's own README and manifest, so they match the latest release.</p><p><a href="/catalog/">All products</a> · <a href="/">Hidden Problems Lab</a></p></footer>
+</body>
+</html>

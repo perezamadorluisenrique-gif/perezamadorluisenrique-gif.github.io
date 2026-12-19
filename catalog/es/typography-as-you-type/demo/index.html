@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography as You Type: demo en vivo</title>
+<meta name="description" content="Escribe o pega texto con comillas rectas, dobles guiones y tres puntos, y mira las comillas, rayas y símbolos que el plugin escribe por ti.">
+<link rel="canonical" href="https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/demo/">
+<link rel="alternate" hreflang="es" href="https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/demo/">
+<link rel="alternate" hreflang="en" href="https://perezamadorluisenrique-gif.github.io/catalog/typography-as-you-type/demo/">
+<link rel="alternate" hreflang="x-default" href="https://perezamadorluisenrique-gif.github.io/catalog/typography-as-you-type/demo/">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hidden Problems Lab">
+<meta property="og:title" content="Typography as You Type: demo en vivo">
+<meta property="og:description" content="Escribe o pega texto con comillas rectas, dobles guiones y tres puntos, y mira las comillas, rayas y símbolos que el plugin escribe por ti.">
+<meta property="og:url" content="https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/demo/">
+<meta property="og:image" content="https://perezamadorluisenrique-gif.github.io/catalog/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M22 22 L27 27' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/catalog/catalog.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Typography as You Type: demo en vivo","description":"Escribe o pega texto con comillas rectas, dobles guiones y tres puntos, y mira las comillas, rayas y símbolos que el plugin escribe por ti.","url":"https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/demo/","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isBasedOn":"https://github.com/perezamadorluisenrique-gif/smart-typography-plugin","author":{"@type":"Organization","name":"Hidden Problems Lab","url":"https://perezamadorluisenrique-gif.github.io/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Catálogo","item":"https://perezamadorluisenrique-gif.github.io/catalog/es/"},{"@type":"ListItem","position":2,"name":"Typography as You Type","item":"https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/"},{"@type":"ListItem","position":3,"name":"Pruébalo en el navegador","item":"https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/demo/"}]}]</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Hidden Problems Lab</a><nav aria-label="Principal"><a href="/catalog/es/">Catálogo</a><a href="/plugin-inspector/">Plugin Inspector</a><a href="/catalog/typography-as-you-type/demo/" hreflang="en" lang="en">Español</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Ruta de navegación"><a href="https://perezamadorluisenrique-gif.github.io/catalog/es/">Catálogo</a> <span aria-hidden="true">/</span> <a href="https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/">Typography as You Type</a></nav>
+<p class="eyebrow">Pruébalo en el navegador</p>
+<h1>Typography as You Type</h1>
+<p class="lead">Las comillas rectas, &quot;--&quot;, &quot;...&quot; y &quot;-&gt;&quot; se convierten en los caracteres correctos, con las comillas de tu idioma.</p>
+<p class="actions"><a class="btn" href="https://community.obsidian.md/plugins/typography-as-you-type" rel="noopener">Instalar en Obsidian</a> <a class="btn alt" href="https://perezamadorluisenrique-gif.github.io/catalog/es/typography-as-you-type/">Sobre este plugin</a></p>
+<div class="demo"><div class="ctl"><label>Comillas <select id="quotes"><option value="english">English “ ” ‘ ’</option><option value="spanish" selected>Español « » “ ”</option><option value="german">Deutsch „ “ ‚ ‘</option><option value="french">Français « » ‹ ›</option><option value="swedish">Svenska ” ” ’ ’</option><option value="polish">Polski „ ” ‚ ’</option><option value="russian">Русский « » „ “</option><option value="off">Sin cambiar</option></select></label><label class="check"><input type="checkbox" id="dashes" checked> Rayas (-- ---)</label><label class="check"><input type="checkbox" id="ellipsis" checked> Puntos suspensivos (...)</label><label class="check"><input type="checkbox" id="arrows" checked> Flechas (-&gt; &lt;-)</label><label class="check"><input type="checkbox" id="math" checked> Matemáticas (&gt;= !=)</label><label class="check"><input type="checkbox" id="apos" checked> Apóstrofos</label><label class="check"><input type="checkbox" id="caps"> Mayúscula al empezar frase</label></div><div class="cols"><label class="area">Tu texto<textarea id="in" rows="12" spellcheck="false">&quot;Es una cita&quot;, dijo -- y luego... nada.
+Pulsa A -&gt; B, o A &lt;-&gt; B; 5 &gt;= 3 y 2 != 3.
+
+Las 'comillas simples' también, y fechas como 1999--2004.</textarea></label><div class="area"><span class="lbl" id="outl">Resultado</span><pre id="out" class="out" aria-labelledby="outl" aria-live="polite"></pre><button type="button" id="copy" class="btn alt" data-done="Copiado" data-fail="Selecciona el texto y cópialo">Copiar resultado</button></div></div></div>
+<p class="note">Esto ejecuta el código del propio plugin en esta página. Lo que escribes no sale de tu navegador. La demo muestra el núcleo del plugin; el plugin hace esto dentro de tus notas, mientras trabajas.</p>
+<script src="/catalog/demos/typography-as-you-type.js" defer></script>
+</main>
+<footer><p>Todo este catálogo es gratuito y de código abierto. Las páginas se generan a partir del README y el manifiesto de cada producto, así que coinciden con la última versión.</p><p><a href="/catalog/es/">Todos los productos</a> · <a href="/">Hidden Problems Lab</a></p></footer>
+</body>
+</html>
