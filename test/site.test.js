@@ -61,7 +61,7 @@ test('every local file the landing page references exists in this repo or is an 
   const appPaths = /^\/(same-pill-new-look|recall-radar|cert-radar|catalog)\//;
   for (const ref of refs) {
     if (appPaths.test(ref)) continue;
-    assert.ok(fs.existsSync(path.join(root, ref)), `missing ${ref}`);
+    assert.ok(fs.existsSync(path.join(root, ref.split('?')[0])), `missing ${ref}`);
   }
 });
 
