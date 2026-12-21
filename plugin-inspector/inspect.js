@@ -190,7 +190,7 @@
     return '[![Obsidian downloads](' + src + ')](https://obsidian.md/plugins?id=' + encodeURIComponent(id) + ')';
   }
 
-  // "Plugin Inspector: healthy" badge for a README: shields.io reads our daily JSON for the id,
+  // "Plugin Inspector: manifest OK" badge for a README: shields.io reads our daily JSON for the id,
   // and the badge links to that plugin's page in the Inspector.
   var SITE = 'https://perezamadorluisenrique-gif.github.io';
   function healthBadgeUrl(id) {
