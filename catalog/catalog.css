@@ -34,7 +34,7 @@ code{background:var(--card);border:1px solid var(--line);border-radius:4px;paddi
 .tablewrap{overflow-x:auto}.compare{border-collapse:collapse;width:100%;font-size:.92rem}
 .compare th,.compare td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .compare thead th{background:var(--card)}.compare tbody th{font-weight:600;background:var(--card);width:24%}.compare td{width:38%;overflow-wrap:break-word}.compare th{overflow-wrap:break-word}
-section.same-author{border-top:1px solid var(--line);padding-top:16px}
+section.pro-link,section.same-author{border-top:1px solid var(--line);padding-top:16px}
 ol li{margin-bottom:6px}
 footer{max-width:960px;margin:0 auto;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 @media (max-width:520px){h1{font-size:1.6rem}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:6px}}

@@ -6,7 +6,7 @@
 //   node catalog/build.mjs --out _site                 # reads GitHub (CI)
 //   node catalog/build.mjs --out _site --local ~/code  # reads sibling clones, no network except the Obsidian directory
 //
-// Pro products are deliberately absent: no prices and no sales copy here.
+// Pro products have no pages here and no prices or sales copy; a product with a paid edition only gets one neutral link (PRO_PAGE).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -406,6 +406,26 @@ export const SAME_AUTHOR = [
 	{ slug: 'recall-radar', href: '/recall-radar/', name: 'RecallRadar', text: 'Checks products, food and cars you own against U.S. recalls.' },
 ];
 
+// Products that have an optional paid edition: a plain link to its public Pro page, no price and no sales copy.
+// `?ref=catalog-<slug>` tells the Pro page which door the visitor used (pro-core.js reads it).
+export const PRO_PAGE = {
+	'update-radar': 'update-radar',
+	'typography-as-you-type': 'typography',
+	'text-format': 'text-case',
+	'section-numbering': 'section-numbering',
+	'dataview-to-bases': 'dataview-to-bases',
+	'book-studio': 'book-studio',
+	'book-studio-web': 'book-studio',
+};
+
+export function renderProLink(slug, lang = 'en') {
+	const dir = PRO_PAGE[slug];
+	if (!dir) return '';
+	const t = T[lang];
+	const href = `/pro/${dir}/${lang === 'es' ? 'es/' : ''}?ref=catalog-${slug}`;
+	return `<section class="pro-link"><h2>${t.proHeading}</h2>\n<p>${t.proLead} <a href="${href}">${t.proLink}</a></p></section>\n`;
+}
+
 export function renderSameAuthor(prods, selfSlug, lang = 'en') {
 	const t = T[lang];
 	const items = SAME_AUTHOR.filter((a) => a.slug !== selfSlug)
@@ -495,6 +515,7 @@ export function renderPage(prod, ctx, related, opts = {}) {
 		const rel = (r) => (lang === 'es' ? `/catalog/es/${r.slug}/` : `/catalog/${r.slug}/`);
 		h += `<section><h2>${t.moreFree}</h2>\n<ul class="related">${related.map((r) => `<li><a href="${rel(r)}">${esc(r.name)}</a>: ${en(esc(short(r.tagline || r.intro[0] || '')))}</li>`).join('')}</ul></section>\n`;
 	}
+	h += renderProLink(prod.slug, lang);
 	if (opts.prods) h += renderSameAuthor(opts.prods, prod.slug, lang);
 	return h + footFor(lang);
 }

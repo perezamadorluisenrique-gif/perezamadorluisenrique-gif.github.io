@@ -30,7 +30,7 @@ General rules: the owner's Claude project instructions. This file adds only what
 
 ## Catalog
 - `/catalog/` is generated, never committed: `catalog/products.json` lists the products, `catalog/build.mjs` writes pages, `sitemap.xml` and `robots.txt` into `_site` on every deploy and daily (`schedule` in `pages.yml`), so a release shows up within a day. A new product is one line in `products.json`; `optional: true` skips it until it exists (the three pending WordPress plugins).
-- Video: `catalog/video/<slug>.mp4` (real Obsidian captures, committed) wins; else a README GIF becomes MP4; else the README's first image. Pro and prices never appear there.
+- Video: `catalog/video/<slug>.mp4` (real Obsidian captures, committed) wins; else a README GIF becomes MP4; else the README's first image. Prices and Pro sales copy never appear there; the six products with a paid edition (Update Radar, Typography, Text Case, Section Numbering, Dataview to Bases, Book Studio) carry one neutral "Optional Pro edition" link to `/pro/<page>/?ref=catalog-<slug>` (`PRO_PAGE` in `catalog/build.mjs`), and the landing page links to `/pro/`.
 - The build validates every page (title, description, one h1, OG, alt, JSON-LD, canonical in the sitemap) and exits 1 on a problem.
 
 - Live demos: `/catalog/<slug>/demo/` (and `/es/`) for typography-as-you-type, section-numbering, spreadsheet-to-table, text-format and folder-counts. `catalog/demos/src/<slug>.ts` is the entry, `catalog/demos/<slug>.js` the committed bundle (header names the plugin commit, `sources.json` records it), `catalog/demos.mjs` the pages. Free features only, text in with `textContent`, no network calls; `test/demos.test.js` guards it. Update Radar is not demoed (needs live directory data).
