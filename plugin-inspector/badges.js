@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Writes one shields.io "endpoint" JSON per plugin in the Obsidian directory, so any author can
-// show a "Plugin Inspector: healthy" badge in their README. Runs in the daily deploy.
+// show a "Plugin Inspector: manifest OK" badge in their README. Runs in the daily deploy.
 //
 //   node plugin-inspector/badges.js --out _site/plugin-inspector/badge [--limit 200] [--budget-min 8] [--concurrency 32]
 //
 // The badge summarises the manifest checks (the same ones as the Inspector page and CLI, minus the
 // naming rules that only apply to new submissions) for
 // the plugin's manifest.json on its default branch. A manifest that cannot be fetched gives
-// "unknown", never "healthy". The release and README checks stay on the full Inspector page.
+// "unknown", never "manifest OK". The release and README checks stay on the full Inspector page.
 // Zero dependencies, Node 18+.
 'use strict';
 const fs = require('node:fs');
@@ -30,7 +30,7 @@ function badgeFor(manifest, entry, ctx) {
   const s = I.summary(checks);
   if (s.fail) return badge(s.fail + (s.fail === 1 ? ' issue' : ' issues'), 'red');
   if (s.warn) return badge(s.warn + (s.warn === 1 ? ' note' : ' notes'), 'yellow');
-  return badge('healthy', 'brightgreen');
+  return badge('manifest OK', 'brightgreen');
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -55,12 +55,12 @@ async function fetchManifest(repo, fetchImpl) {
 async function generate({ plugins, outDir, fetchImpl = fetch, concurrency = 32, budgetMs = 8 * 60 * 1000, now = Date.now }) {
   fs.mkdirSync(outDir, { recursive: true });
   const started = now();
-  const counts = { total: 0, healthy: 0, notes: 0, issues: 0, unknown: 0, skipped: 0, outOfTime: 0 };
+  const counts = { total: 0, ok: 0, notes: 0, issues: 0, unknown: 0, skipped: 0, outOfTime: 0 };
   let next = 0;
   const write = (id, b) => {
     fs.writeFileSync(path.join(outDir, id + '.json'), JSON.stringify(b) + '\n');
     counts.total++;
-    if (b.message === 'healthy') counts.healthy++;
+    if (b.message === 'manifest OK') counts.ok++;
     else if (b.message === 'unknown') counts.unknown++;
     else if (b.color === 'red') counts.issues++;
     else counts.notes++;

@@ -39,7 +39,7 @@
   <p class="muted"><a href="/plugin-inspector/">Plugin Inspector</a></p>
   <h1>Add the Plugin Inspector badge</h1>
   <p class="lead">A small badge for your plugin's README that links to its page in the Plugin Inspector.</p>
-  <p><span class="pill" aria-label="Example badge: Plugin Inspector, healthy"><span class="l">Plugin Inspector</span><span class="r">healthy</span></span></p>
+  <p><span class="pill" aria-label="Example badge: Plugin Inspector, manifest OK"><span class="l">Plugin Inspector</span><span class="r">manifest OK</span></span></p>
 
   <label for="id">Your plugin id (the <code>id</code> in manifest.json)</label>
   <input id="id" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="section-numbering" aria-describedby="status">
@@ -58,7 +58,7 @@
   <h2>What the badge says</h2>
   <p>It is refreshed once a day from the <code>manifest.json</code> on your default branch, with the same manifest checks as the <a href="/plugin-inspector/">Inspector</a>. The rules that only apply to new submissions (no "obsidian" or "plugin" in the name) are left out for plugins that are already listed.</p>
   <ul>
-    <li><b>healthy</b>: no issues or notes.</li>
+    <li><b>manifest OK</b>: the manifest checks found no issues or notes (it says nothing about the plugin's code).</li>
     <li><b>N notes</b>: advice only, such as a description without a final period.</li>
     <li><b>N issues</b>: something the directory expects is missing or wrong.</li>
     <li><b>unknown</b>: the manifest could not be read. This is never shown as healthy.</li>

@@ -9,8 +9,8 @@ const I = require('../plugin-inspector/inspect.js');
 
 const good = { id: 'good-one', name: 'Good One', version: '1.0.0', minAppVersion: '1.4.0', description: 'Does one good thing in your notes.', author: 'A', isDesktopOnly: false };
 
-test('a clean manifest is healthy, advice is notes, a missing key is an issue', () => {
-  assert.strictEqual(badgeFor(good, { id: 'good-one' }).message, 'healthy');
+test('a clean manifest is "manifest OK", advice is notes, a missing key is an issue', () => {
+  assert.strictEqual(badgeFor(good, { id: 'good-one' }).message, 'manifest OK');
   const note = badgeFor(Object.assign({}, good, { description: 'Does one good thing in your notes' }), { id: 'good-one' });
   assert.deepStrictEqual([note.message, note.color], ['1 note', 'yellow']);
   const bad = badgeFor({ id: 'x', name: 'X', version: '1.0.0', description: 'Fine.', author: 'A', isDesktopOnly: true }, { id: 'x' });
@@ -20,14 +20,14 @@ test('a clean manifest is healthy, advice is notes, a missing key is an issue', 
   assert.strictEqual(b.label, 'Plugin Inspector');
 });
 
-test('the manifest cannot be read: unknown, never healthy', () => {
+test('the manifest cannot be read: unknown, never "manifest OK"', () => {
   const b = badgeFor(null, { id: 'gone' });
   assert.deepStrictEqual([b.message, b.color], ['unknown', 'lightgrey']);
 });
 
 test('naming rules that gate new submissions do not mark down a listed plugin', () => {
   const m = Object.assign({}, good, { id: 'obsidian-old-thing', name: 'Old Obsidian Plugin' });
-  assert.strictEqual(badgeFor(m, { id: 'obsidian-old-thing' }).message, 'healthy');
+  assert.strictEqual(badgeFor(m, { id: 'obsidian-old-thing' }).message, 'manifest OK');
 });
 
 test('the generator writes one JSON per safe id from fixture plugins and never trusts a failed fetch', async () => {
@@ -46,11 +46,11 @@ test('the generator writes one JSON per safe id from fixture plugins and never t
     throw new Error('network down');
   };
   const counts = await generate({ plugins, outDir: out, fetchImpl, concurrency: 2 });
-  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(out, 'good-one.json'), 'utf8')).message, 'healthy');
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(out, 'good-one.json'), 'utf8')).message, 'manifest OK');
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(out, 'no-manifest.json'), 'utf8')).message, 'unknown');
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(out, 'flaky.json'), 'utf8')).message, 'unknown');
   assert.ok(!fs.existsSync(path.join(out, '..', 'escape.json')), 'unsafe id is not written');
-  assert.deepStrictEqual([counts.total, counts.healthy, counts.unknown, counts.skipped], [3, 1, 2, 1]);
+  assert.deepStrictEqual([counts.total, counts.ok, counts.unknown, counts.skipped], [3, 1, 2, 1]);
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(out, '_summary.json'), 'utf8')).total, 3);
 }, { timeout: 20000 });
 
