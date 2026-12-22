@@ -147,6 +147,7 @@ test('every Pro page in the sitemap exists, sells something and gets canonical a
     const page = fs.readFileSync(path.join(out, url.slice(SITE.length), 'index.html'), 'utf8');
     assert.strictEqual(page.split(`<link rel="canonical" href="${url}">`).length, 2, url);
     assert.ok(page.includes('property="og:image"'), url);
+    assert.ok(!/hreflang="[a-z]+" href="\//.test(page.split('</head>')[0]), url);
   }
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pro', 'config.json'), 'utf8'));
   for (const dir of PRO_SITEMAP.filter(Boolean)) {

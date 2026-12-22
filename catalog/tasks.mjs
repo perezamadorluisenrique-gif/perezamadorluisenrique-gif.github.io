@@ -133,7 +133,7 @@ export function renderTask(page, rows, lang = 'en', built, prods = []) {
 		.join('')}</ul></section>
 <section><h2>${S.dataH}</h2>\n<p>${S.data(fmtDate(Date.parse(built), lang))}</p>\n<p class="note">${S.disclose(rows.find((r) => r.ours).name)}</p>\n<p><a href="${home}${segment(lang)}/">${S.all}</a></p></section>\n`;
 	// One Pro link per page at most: the first of our plugins in the table that has a paid edition.
-	const pro = rows.filter((r) => r.ours).map((r) => renderProLink(r.slug, lang, 'task')).find(Boolean);
+	const pro = rows.filter((r) => r.ours).map((r) => renderProLink(r.slug, lang, 'task', r.name)).find(Boolean);
 	return h + (pro || '') + footFor(lang);
 }
 

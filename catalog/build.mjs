@@ -418,12 +418,12 @@ export const PRO_PAGE = {
 	'book-studio-web': 'book-studio',
 };
 
-export function renderProLink(slug, lang = 'en', from = 'catalog') {
+export function renderProLink(slug, lang = 'en', from = 'catalog', name = '') {
 	const dir = PRO_PAGE[slug];
 	if (!dir) return '';
 	const t = T[lang];
 	const href = `/pro/${dir}/${lang === 'es' ? 'es/' : ''}?ref=${from}-${slug}`;
-	return `<section class="pro-link"><h2>${t.proHeading}</h2>\n<p>${t.proLead} <a href="${href}">${t.proLink}</a></p></section>\n`;
+	return `<section class="pro-link"><h2>${t.proHeading}${name ? `: ${esc(name)}` : ''}</h2>\n<p>${t.proLead} <a href="${href}">${t.proLink}</a></p></section>\n`;
 }
 
 export function renderSameAuthor(prods, selfSlug, lang = 'en') {
@@ -581,7 +581,9 @@ export function tagProPages(out) {
 			const desc = /<meta name="description" content="(.*?)">/.exec(html)[1];
 			const poster = d && fs.existsSync(path.join(out, 'pro', d, 'poster.png'));
 			const tags = `<link rel="canonical" href="${url}">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="${title}">\n  <meta property="og:description" content="${desc}">\n  <meta property="og:url" content="${url}">\n  <meta property="og:image" content="${SITE}${poster ? `/pro/${d}/poster.png` : '/catalog/og-default.png'}">\n  <meta name="twitter:card" content="summary_large_image">\n`;
-			fs.writeFileSync(file, html.replace('</head>', () => `  ${tags}</head>`));
+			// Google wants the language pair as full addresses too.
+			const full = html.replace(/(<link rel="alternate" hreflang="[a-z]+" href=")\//g, `$1${SITE}/`);
+			fs.writeFileSync(file, full.replace('</head>', () => `  ${tags}</head>`));
 		}
 	}
 }
