@@ -28,11 +28,11 @@ const BUNDLES = {
   'all-obsidian': 'bundle-all-obsidian',
 };
 const PACKS = ['kdp-book-vault', 'thesis-vault'];
-// Template vaults and the bundles that contain one are hidden (owner, 2026-12-12: not ready yet). Their pages stay
-// at their URLs with "Coming soon", but nothing links to them and config.json has no checkoutUrl for them.
-// The Writer bundle joined them on 2026-12-22: all bundles are off in the shop, so its Buy button led to a 404.
-const HIDDEN = ['kdp-book-vault', 'thesis-report-vault', 'bundle-writer', 'bundle-author', 'bundle-academic', 'bundle-all-obsidian'];
-const HIDDEN_DIRS = ['kdp-book-vault', 'thesis-vault', 'bundles/writer', 'bundles/author', 'bundles/academic', 'bundles/all-obsidian'];
+// All bundles are off in the shop (their Buy buttons would lead to a 404). Their pages stay at their URLs with
+// "Coming soon", but nothing links to them and config.json has no checkoutUrl for them. The two template vaults
+// are on sale again (owner, 2026-12-22).
+const HIDDEN = ['bundle-writer', 'bundle-author', 'bundle-academic', 'bundle-all-obsidian'];
+const HIDDEN_DIRS = ['bundles/writer', 'bundles/author', 'bundles/academic', 'bundles/all-obsidian'];
 const PRICES = {
   'book-studio-pro': '29 USD', 'section-numbering-pro': '29 USD', 'update-radar-pro': '24 USD',
   'typography-pro': '15 USD', 'text-case-pro': '12 USD', 'dataview-to-bases-pro': '19 USD',
@@ -69,7 +69,7 @@ test('config.json points every product at the Bolsterfy shop, now switched on', 
       continue;
     }
     if (HIDDEN.includes(id)) {
-      assert.strictEqual(p.checkoutUrl, '', id + ' is hidden: no Buy button until the template vaults are ready');
+      assert.strictEqual(p.checkoutUrl, '', id + ' is hidden: no Buy button while bundles are off in the shop');
       continue;
     }
     assert.ok(core.safeHttpsUrl(p.checkoutUrl), id + ' checkoutUrl must be https://');
@@ -155,7 +155,7 @@ test('every pro page links in its footer to every product that is not hidden', (
   }
 });
 
-test('hidden template vaults and their bundles are linked from no other pro page', () => {
+test('hidden bundles are linked from no other pro page', () => {
   for (const f of htmlFiles(proDir)) {
     const rel = path.relative(proDir, f).split(path.sep).join('/');
     if (HIDDEN_DIRS.some((d) => rel.startsWith(d + '/'))) continue;

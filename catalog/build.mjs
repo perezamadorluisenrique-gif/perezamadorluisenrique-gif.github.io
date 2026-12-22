@@ -564,7 +564,7 @@ export function renderSitemap(urls, date) {
 
 // The hand-written Pro pages that sell something today. Vaults and bundles that the site hides, and Linkvane Pro
 // (not on sale), are left out.
-export const PRO_SITEMAP = ['', 'book-studio', 'update-radar', 'section-numbering', 'typography', 'text-case', 'dataview-to-bases'];
+export const PRO_SITEMAP = ['', 'book-studio', 'update-radar', 'section-numbering', 'typography', 'text-case', 'dataview-to-bases', 'kdp-book-vault', 'thesis-vault'];
 export const proUrls = () => ['', 'es/'].flatMap((es) => PRO_SITEMAP.map((d) => `${SITE}/pro/${d ? `${d}/` : ''}${es}`));
 
 // The Pro pages are written by hand and copied into the site before this runs; the canonical address and the

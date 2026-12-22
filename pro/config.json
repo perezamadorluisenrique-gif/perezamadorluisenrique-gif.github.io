@@ -58,13 +58,13 @@
     "kdp-book-vault": {
       "name": "KDP Book Vault",
       "price": "19 USD",
-      "checkoutUrl": "",
+      "checkoutUrl": "https://plugins.bolsterfy.com/plugins/kdp-book-vault",
       "productId": ""
     },
     "thesis-report-vault": {
       "name": "Thesis and Report Vault",
       "price": "12 USD",
-      "checkoutUrl": "",
+      "checkoutUrl": "https://plugins.bolsterfy.com/plugins/thesis-report-vault",
       "productId": ""
     },
     "bundle-writer": {
