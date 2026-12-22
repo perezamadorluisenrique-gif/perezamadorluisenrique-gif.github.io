@@ -30,8 +30,9 @@ const BUNDLES = {
 const PACKS = ['kdp-book-vault', 'thesis-vault'];
 // Template vaults and the bundles that contain one are hidden (owner, 2026-12-12: not ready yet). Their pages stay
 // at their URLs with "Coming soon", but nothing links to them and config.json has no checkoutUrl for them.
-const HIDDEN = ['kdp-book-vault', 'thesis-report-vault', 'bundle-author', 'bundle-academic', 'bundle-all-obsidian'];
-const HIDDEN_DIRS = ['kdp-book-vault', 'thesis-vault', 'bundles/author', 'bundles/academic', 'bundles/all-obsidian'];
+// The Writer bundle joined them on 2026-12-22: all bundles are off in the shop, so its Buy button led to a 404.
+const HIDDEN = ['kdp-book-vault', 'thesis-report-vault', 'bundle-writer', 'bundle-author', 'bundle-academic', 'bundle-all-obsidian'];
+const HIDDEN_DIRS = ['kdp-book-vault', 'thesis-vault', 'bundles/writer', 'bundles/author', 'bundles/academic', 'bundles/all-obsidian'];
 const PRICES = {
   'book-studio-pro': '29 USD', 'section-numbering-pro': '29 USD', 'update-radar-pro': '24 USD',
   'typography-pro': '15 USD', 'text-case-pro': '12 USD', 'dataview-to-bases-pro': '19 USD',

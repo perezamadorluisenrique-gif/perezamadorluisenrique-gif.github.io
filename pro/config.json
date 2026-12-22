@@ -70,7 +70,7 @@
     "bundle-writer": {
       "name": "Writer bundle",
       "price": "22 USD",
-      "checkoutUrl": "https://plugins.bolsterfy.com/bundles/writer",
+      "checkoutUrl": "",
       "productId": ""
     },
     "bundle-author": {

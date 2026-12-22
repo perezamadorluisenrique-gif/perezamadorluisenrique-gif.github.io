@@ -407,7 +407,7 @@ export const SAME_AUTHOR = [
 ];
 
 // Products that have an optional paid edition: a plain link to its public Pro page, no price and no sales copy.
-// `?ref=catalog-<slug>` tells the Pro page which door the visitor used (pro-core.js reads it).
+// `?ref=catalog-<slug>` (or `alt-`, `task-`) tells the Pro page which door the visitor used (pro-core.js reads it).
 export const PRO_PAGE = {
 	'update-radar': 'update-radar',
 	'typography-as-you-type': 'typography',
@@ -418,11 +418,11 @@ export const PRO_PAGE = {
 	'book-studio-web': 'book-studio',
 };
 
-export function renderProLink(slug, lang = 'en') {
+export function renderProLink(slug, lang = 'en', from = 'catalog') {
 	const dir = PRO_PAGE[slug];
 	if (!dir) return '';
 	const t = T[lang];
-	const href = `/pro/${dir}/${lang === 'es' ? 'es/' : ''}?ref=catalog-${slug}`;
+	const href = `/pro/${dir}/${lang === 'es' ? 'es/' : ''}?ref=${from}-${slug}`;
 	return `<section class="pro-link"><h2>${t.proHeading}</h2>\n<p>${t.proLead} <a href="${href}">${t.proLink}</a></p></section>\n`;
 }
 
@@ -560,6 +560,30 @@ export function renderIndex(prods, lang = 'en') {
 
 export function renderSitemap(urls, date) {
 	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${date}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+}
+
+// The hand-written Pro pages that sell something today. Vaults and bundles that the site hides, and Linkvane Pro
+// (not on sale), are left out.
+export const PRO_SITEMAP = ['', 'book-studio', 'update-radar', 'section-numbering', 'typography', 'text-case', 'dataview-to-bases'];
+export const proUrls = () => ['', 'es/'].flatMap((es) => PRO_SITEMAP.map((d) => `${SITE}/pro/${d ? `${d}/` : ''}${es}`));
+
+// The Pro pages are written by hand and copied into the site before this runs; the canonical address and the
+// link-preview tags are added to the copy (the sources carry no absolute URL, see test/pro.test.js).
+export function tagProPages(out) {
+	for (const es of ['', 'es/']) {
+		for (const d of PRO_SITEMAP) {
+			const file = path.join(out, 'pro', d, es, 'index.html');
+			if (!fs.existsSync(file)) continue;
+			const html = fs.readFileSync(file, 'utf8');
+			if (html.includes('rel="canonical"')) continue;
+			const url = `${SITE}/pro/${d ? `${d}/` : ''}${es}`;
+			const title = /<title>(.*?)<\/title>/.exec(html)[1];
+			const desc = /<meta name="description" content="(.*?)">/.exec(html)[1];
+			const poster = d && fs.existsSync(path.join(out, 'pro', d, 'poster.png'));
+			const tags = `<link rel="canonical" href="${url}">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="${title}">\n  <meta property="og:description" content="${desc}">\n  <meta property="og:url" content="${url}">\n  <meta property="og:image" content="${SITE}${poster ? `/pro/${d}/poster.png` : '/catalog/og-default.png'}">\n  <meta name="twitter:card" content="summary_large_image">\n`;
+			fs.writeFileSync(file, html.replace('</head>', () => `  ${tags}</head>`));
+		}
+	}
 }
 
 // Static checks on a finished build: the same things a crawler or Lighthouse would flag.
@@ -772,7 +796,8 @@ export async function build({ out, local, products, directory, dirList, stats, a
 			}
 		}
 	}
-	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`];
+	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, ...proUrls(), `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`];
+	tagProPages(out);
 	fs.writeFileSync(path.join(out, 'sitemap.xml'), renderSitemap(urls, date));
 	fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 	log(`catalog: ${loaded.length} products, ${loaded.filter((p) => p.media && p.media.video).length} with video`);
