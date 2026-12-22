@@ -136,3 +136,24 @@ test('Spanish product pages declare their language, point at the English page an
   assert.match(es, /src="\/catalog\/demo\/media\//);
   assert.match(es, /Instalar desde el directorio de Obsidian/);
 });
+
+test('every Pro page in the sitemap exists, sells something and gets canonical and preview tags', async () => {
+  const { proUrls, PRO_SITEMAP, tagProPages, renderProLink, SITE } = await load();
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'pro-'));
+  fs.cpSync(path.join(__dirname, '..', 'pro'), path.join(out, 'pro'), { recursive: true });
+  tagProPages(out);
+  tagProPages(out);
+  for (const url of proUrls()) {
+    const page = fs.readFileSync(path.join(out, url.slice(SITE.length), 'index.html'), 'utf8');
+    assert.strictEqual(page.split(`<link rel="canonical" href="${url}">`).length, 2, url);
+    assert.ok(page.includes('property="og:image"'), url);
+    assert.ok(!/hreflang="[a-z]+" href="\//.test(page.split('</head>')[0]), url);
+  }
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pro', 'config.json'), 'utf8'));
+  for (const dir of PRO_SITEMAP.filter(Boolean)) {
+    const page = fs.readFileSync(path.join(__dirname, '..', 'pro', dir, 'index.html'), 'utf8');
+    assert.ok(config.products[/data-buy="([^"]+)"/.exec(page)[1]].checkoutUrl, dir);
+  }
+  // comparison and guide pages say where the visitor came from
+  assert.ok(renderProLink('section-numbering', 'es', 'alt').includes('/pro/section-numbering/es/?ref=alt-section-numbering'));
+});

@@ -3,7 +3,7 @@
 // latest version, last update, downloads) at build time. A test fails if a page states a
 // number that is not in those facts.
 import { T, tr, fmtDate, fmtNum } from './i18n.mjs';
-import { esc, inline, clip, head, footFor, SITE } from './build.mjs';
+import { esc, inline, clip, head, footFor, renderProLink, SITE } from './build.mjs';
 
 const semver = (v) => v.split('.').map(Number);
 const cmp = (a, b) => {
@@ -172,7 +172,7 @@ export function renderAlternative(page, facts, lang = 'en', built) {
 	h += `<!--/prose--></section>\n<section><h2>${esc(S.switchH)}</h2>\n<ol>${S.steps.map((s) => `<li>${s}</li>`).join('')}</ol></section>\n`;
 	h += `<section><h2>${S.links}</h2>\n<ul class="related"><li><a href="${ourPage}">${esc(S.ourPage)}</a></li><li><a href="${dir(r.id)}" rel="noopener">${esc(S.theirPage)}</a></li><li><a href="/plugin-inspector/?q=${encodeURIComponent(r.id)}">${esc(S.inspect)}</a></li><li><a href="${home}${segment}/">${S.all}</a></li></ul></section>\n`;
 	h += `<section><h2>${S.dataH}</h2>\n<p>${S.data(fmtDate(Date.parse(built), lang))}</p>\n<p class="note">${S.disclose}</p></section>\n`;
-	return h + footFor(lang);
+	return h + renderProLink(prod.slug, lang, 'alt') + footFor(lang);
 }
 
 export function renderAlternativesIndex(items, lang = 'en', withTasks = false) {

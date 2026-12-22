@@ -3,7 +3,7 @@
 // Obsidian directory files at build time; the text written here has no numbers, and a test fails if a
 // page shows a number that is not in the facts.
 import { T, fmtDate, fmtNum } from './i18n.mjs';
-import { esc, clip, head, footFor, SITE } from './build.mjs';
+import { esc, clip, head, footFor, renderProLink, SITE } from './build.mjs';
 import { pluginFacts, tokensIn } from './alternatives.mjs';
 
 const dir = (id) => `https://community.obsidian.md/plugins/${id}`;
@@ -132,7 +132,9 @@ export function renderTask(page, rows, lang = 'en', built, prods = []) {
 		.map((r) => `<li><a href="/plugin-inspector/?q=${encodeURIComponent(r.id)}">${esc(S.inspect)}: ${esc(r.name)}</a></li>`)
 		.join('')}</ul></section>
 <section><h2>${S.dataH}</h2>\n<p>${S.data(fmtDate(Date.parse(built), lang))}</p>\n<p class="note">${S.disclose(rows.find((r) => r.ours).name)}</p>\n<p><a href="${home}${segment(lang)}/">${S.all}</a></p></section>\n`;
-	return h + footFor(lang);
+	// One Pro link per page at most: the first of our plugins in the table that has a paid edition.
+	const pro = rows.filter((r) => r.ours).map((r) => renderProLink(r.slug, lang, 'task', r.name)).find(Boolean);
+	return h + (pro || '') + footFor(lang);
 }
 
 export function renderTasksIndex(items, lang = 'en') {
