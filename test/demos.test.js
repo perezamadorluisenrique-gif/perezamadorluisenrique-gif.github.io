@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEMOS, hasDemo, renderDemo } from '../catalog/demos.mjs';
+import { DEMOS, demoPath, demosOf, hasDemo, renderDemo } from '../catalog/demos.mjs';
 import { SOURCES } from '../catalog/demos/build.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'catalog', 'demos');
@@ -36,19 +36,42 @@ test('entries write user text with textContent only', () => {
 
 test('pages: both languages, every id the script needs, no Pro or prices', () => {
 	for (const slug of Object.keys(DEMOS)) {
-		assert.ok(hasDemo(slug));
+		assert.ok(hasDemo(DEMOS[slug].product || slug));
 		for (const lang of ['en', 'es']) {
 			const h = renderDemo(slug, prod, lang);
 			assert.equal((h.match(/<h1[ >]/g) || []).length, 1);
 			assert.match(h, new RegExp(`<script src="/catalog/demos/${slug}\\.js" defer>`));
 			assert.match(h, /id="in"/);
-			assert.match(h, /id="(out|tree)"/);
+			// Every element the script asks for by id is in the page, in both languages.
+			const entry = fs.readFileSync(path.join(ROOT, 'src', `${slug}.ts`), 'utf8');
+			const ids = [...entry.matchAll(/\$(?:<[^>]+>)?\('([\w-]+)'\)/g)].map((m) => m[1]);
+			assert.ok(ids.length > 1, slug);
+			for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${slug} ${lang}: #${id}`);
+			if (!DEMOS[slug].product) assert.match(h, /id="(out|tree)"/);
 			assert.match(h, /hreflang="(en|es)"/);
 			assert.doesNotMatch(h, /\bpro\b|pricing|\$\s?\d+\s*(USD|\/)|claude\.ai/i);
 			const title = /<title>([^<]+)<\/title>/.exec(h)[1];
 			assert.ok(title.length <= 70, title);
 			const d = /<meta name="description" content="([^"]*)"/.exec(h)[1];
 			assert.ok(d.length >= 50 && d.length <= 200, `${slug} ${lang} description ${d.length}`);
+		}
+	}
+});
+
+test('a second demo of a product has its own address inside that product', () => {
+	assert.equal(demoPath('text-format', 'en'), '/catalog/text-format/demo/');
+	assert.equal(demoPath('same-fix', 'en'), '/catalog/text-format/same-fix/');
+	assert.equal(demoPath('same-fix', 'es'), '/catalog/es/text-format/same-fix/');
+	assert.deepEqual(demosOf('text-format'), ['same-fix', 'text-format']);
+	assert.equal(hasDemo('same-fix'), false, 'a demo is not a product');
+});
+
+test('same-fix: each example marks a line that exists, and the correction changes it', () => {
+	for (const lang of ['en', 'es']) {
+		for (const [name, text, line, want] of DEMOS['same-fix'].examples[lang]) {
+			const was = text.split('\n')[line - 1];
+			assert.ok(was, name);
+			assert.notEqual(was, want, name);
 		}
 	}
 });
