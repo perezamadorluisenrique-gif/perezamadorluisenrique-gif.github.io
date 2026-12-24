@@ -3,8 +3,9 @@
 import { defaultKeymap, history, historyKeymap, undo } from '@codemirror/commands';
 import { EditorSelection, EditorState, RangeSetBuilder, Transaction } from '@codemirror/state';
 import { Decoration, type DecorationSet, EditorView, ViewPlugin, type ViewUpdate, keymap } from '@codemirror/view';
-import { exampleExtension } from '@plugin/src/example/editor.ts';
+import { exampleExtension, repeatLastEdit } from '@plugin/src/example/editor.ts';
 import { offerField } from '@plugin/src/example/offer.ts';
+import { examplesIn } from '@plugin/src/example/watch.ts';
 import { setLocale } from '@plugin/src/i18n.ts';
 import pluginStyles from '@plugin/styles.css';
 import { $ } from './dom.ts';
@@ -23,6 +24,7 @@ const status = $('status');
 const picks = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-example]'));
 const showMe = $<HTMLButtonElement>('show');
 const undoButton = $<HTMLButtonElement>('undo');
+const askButton = $<HTMLButtonElement>('ask');
 let current = examples[0];
 let typing = 0;
 let quiet = 0;
@@ -63,12 +65,21 @@ const guide = EditorView.updateListener.of((u) => {
 	const now = u.state.field(offerField);
 	if (now && now !== before) {
 		window.clearTimeout(quiet);
+		askButton.hidden = true;
 		say(now.stage === 'label' ? 'label' : 'preview');
 	}
-	if (u.docChanged) undoButton.hidden = true;
-	if (u.docChanged && u.transactions.some((tr) => tr.annotation(Transaction.userEvent)?.startsWith('input') || tr.annotation(Transaction.userEvent)?.startsWith('delete'))) {
+	if (u.docChanged) undoButton.hidden = askButton.hidden = true;
+	const own = u.docChanged && (u.state.doc.length === 0 || u.transactions.some((tr) => tr.isUserEvent('input.paste')));
+	if (own) {
 		window.clearTimeout(quiet);
-		quiet = window.setTimeout(() => { if (!typing && !view.state.field(offerField)) say('quiet'); }, 2000);
+		say('own');
+	} else if (u.docChanged && u.transactions.some((tr) => tr.isUserEvent('input') || tr.isUserEvent('delete'))) {
+		window.clearTimeout(quiet);
+		quiet = window.setTimeout(() => {
+			if (typing || view.state.field(offerField) || examplesIn(view.state).length === 0) return;
+			say('quiet');
+			askButton.hidden = false;
+		}, 2000);
 	}
 	if (u.transactions.some((tr) => tr.isUserEvent('undo'))) say('undone');
 });
@@ -84,7 +95,7 @@ const start = (example: Example): EditorState => EditorState.create({
 			onApplied: (count) => {
 				window.clearTimeout(quiet);
 				window.setTimeout(() => {
-					say('done', { count: count + 1 });
+					say('done', { count });
 					undoButton.hidden = false;
 				}, 0);
 			},
@@ -103,7 +114,7 @@ function open(index: number): void {
 	window.clearTimeout(quiet);
 	typing = 0;
 	showMe.disabled = false;
-	undoButton.hidden = true;
+	undoButton.hidden = askButton.hidden = true;
 	current = examples[index];
 	view.setState(start(current));
 	picks.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
@@ -124,8 +135,10 @@ function demonstrate(): void {
 	const letters = Array.from(want.slice(head, want.length - tail));
 	let at = line.from + head + gone;
 	showMe.disabled = true;
-	view.focus();
+	view.contentDOM.focus({ preventScroll: true });
 	view.dispatch({ selection: EditorSelection.cursor(at) });
+	// On a phone the note starts below the fold: bring it up, with the line that says what is going on.
+	if (view.dom.getBoundingClientRect().bottom > window.innerHeight) status.scrollIntoView({ block: 'start', behavior: 'smooth' });
 	const step = (): void => {
 		if (gone > 0) {
 			view.dispatch({ changes: { from: at - 1, to: at }, selection: EditorSelection.cursor(at - 1), userEvent: 'delete.backward' });
@@ -149,6 +162,11 @@ function demonstrate(): void {
 picks.forEach((b, i) => b.addEventListener('click', () => open(i)));
 showMe.addEventListener('click', demonstrate);
 $('again').addEventListener('click', () => open(examples.indexOf(current)));
+askButton.addEventListener('click', () => {
+	askButton.hidden = true;
+	if (!repeatLastEdit(view)) say('none');
+	view.focus();
+});
 undoButton.addEventListener('click', () => {
 	undo(view);
 	view.focus();
