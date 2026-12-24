@@ -15,7 +15,7 @@ import { T, tr } from './i18n.mjs';
 import { pluginFacts, renderAlternative, renderAlternativesIndex } from './alternatives.mjs';
 import { wpFacts, wpApi, renderWpAlternative } from './wp-alternatives.mjs';
 import { taskFacts, renderTask, renderTasksIndex } from './tasks.mjs';
-import { hasDemo, renderDemo, demoUrl } from './demos.mjs';
+import { DEMOS, hasDemo, demosOf, renderDemo, demoPath, demoUrl } from './demos.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SITE = 'https://perezamadorluisenrique-gif.github.io';
@@ -489,7 +489,10 @@ export function renderPage(prod, ctx, related, opts = {}) {
 <h1>${esc(prod.name)}</h1>
 <p class="lead">${en(esc(prod.tagline || prod.intro[0] || ''))}</p>
 <p class="actions">`;
-	if (hasDemo(prod.slug)) h += `<a class="btn" href="${lang === 'es' ? '/catalog/es/' : '/catalog/'}${prod.slug}/demo/">${lang === 'es' ? 'Pruébalo en el navegador' : 'Try it in your browser'}</a> `;
+	demosOf(prod.slug).forEach((slug, i) => {
+		const label = DEMOS[slug][lang].button || (i ? (lang === 'es' ? 'Otra demo' : 'More to try') : lang === 'es' ? 'Pruébalo en el navegador' : 'Try it in your browser');
+		h += `<a class="btn${i ? ' alt' : ''}" href="${demoPath(slug, lang)}">${esc(label)}</a> `;
+	});
 	if (prod.install) h += `<a class="btn${hasDemo(prod.slug) ? ' alt' : ''}" href="${esc(prod.install.url)}" rel="noopener">${esc(tr(lang, 'labels', prod.install.label))}</a>`;
 	for (const l of prod.links.slice(0, 3)) h += ` <a class="btn alt" href="${esc(l.url)}" rel="noopener">${esc(tr(lang, 'labels', l.label))}</a>`;
 	h += `</p>\n`;
@@ -757,12 +760,14 @@ export async function build({ out, local, products, directory, dirList, stats, a
 	const demoUrls = [];
 	fs.mkdirSync(path.join(root, 'demos'), { recursive: true });
 	for (const prod of loaded.filter((p) => hasDemo(p.slug))) {
-		fs.copyFileSync(path.join(HERE, 'demos', `${prod.slug}.js`), path.join(root, 'demos', `${prod.slug}.js`));
-		for (const lang of ['en', 'es']) {
-			const dest = path.join(root, lang === 'es' ? 'es' : '', prod.slug, 'demo');
-			fs.mkdirSync(dest, { recursive: true });
-			fs.writeFileSync(path.join(dest, 'index.html'), renderDemo(prod.slug, prod, lang));
-			demoUrls.push(demoUrl(prod.slug, lang));
+		for (const slug of demosOf(prod.slug)) {
+			fs.copyFileSync(path.join(HERE, 'demos', `${slug}.js`), path.join(root, 'demos', `${slug}.js`));
+			for (const lang of ['en', 'es']) {
+				const dest = path.join(path.dirname(root), demoPath(slug, lang));
+				fs.mkdirSync(dest, { recursive: true });
+				fs.writeFileSync(path.join(dest, 'index.html'), renderDemo(slug, prod, lang));
+				demoUrls.push(demoUrl(slug, lang));
+			}
 		}
 	}
 	fs.mkdirSync(path.join(root, 'es'), { recursive: true });

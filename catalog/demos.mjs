@@ -4,7 +4,12 @@
 import { T } from './i18n.mjs';
 import { esc, head, footFor, SITE } from './build.mjs';
 
-export const demoUrl = (slug, lang) => `${SITE}/catalog/${lang === 'es' ? 'es/' : ''}${slug}/demo/`;
+/** A demo lives in its product's folder: `demo/`, or its own name for a second demo of the same product. */
+export const demoPath = (slug, lang) => `/catalog/${lang === 'es' ? 'es/' : ''}${productOf(slug)}/${DEMOS[slug].product ? slug : 'demo'}/`;
+export const demoUrl = (slug, lang) => SITE + demoPath(slug, lang);
+const productOf = (slug) => DEMOS[slug].product || slug;
+/** Every demo of a product, the newest idea first. */
+export const demosOf = (product) => Object.keys(DEMOS).filter((slug) => productOf(slug) === product).sort((a, b) => (DEMOS[b].product ? 1 : 0) - (DEMOS[a].product ? 1 : 0));
 
 const L = {
 	en: { try: 'Try it in your browser', copy: 'Copy result', copied: 'Copied', fail: 'Select the text and copy it', input: 'Your text', result: 'Result', local: 'This runs the plugin’s own code in this page. Nothing you type leaves your browser.', install: 'Install it in Obsidian', about: 'About this plugin', note: 'The demo shows the core of the plugin; the plugin itself does this inside your notes, as you work.' },
@@ -61,6 +66,40 @@ export const DEMOS = {
 			chk('s-invisibles', lang === 'es' ? 'Quitar caracteres invisibles' : 'Remove invisible characters'), chk('s-ligatures', lang === 'es' ? 'Sustituir ligaduras (ﬁ, ﬂ)' : 'Replace ligatures (ﬁ, ﬂ)'), chk('s-join', lang === 'es' ? 'Unir líneas cortadas y palabras con guion' : 'Join wrapped lines and split words'), chk('s-spaces', lang === 'es' ? 'Colapsar espacios múltiples' : 'Collapse repeated spaces'), chk('s-trailing', lang === 'es' ? 'Quitar espacios al final de línea' : 'Remove trailing spaces'), chk('s-blank', lang === 'es' ? 'Colapsar líneas en blanco' : 'Collapse blank lines'),
 		],
 	},
+	'same-fix': {
+		product: 'text-format',
+		en: { title: 'Fix one line, and the rest follow: live demo', button: 'Fix one line, see the rest follow', desc: 'Correct one line of a list by hand and the editor works out the same fix for the others: dates, names, bold labels, links. No patterns to write and no AI. Try it here.', lead: 'Correct one line by hand. The editor works out what you did, finds the other lines that need it, and shows you the changes before making them. No patterns to write, no AI.' },
+		es: { title: 'Corrige una línea y las demás la siguen: demo en vivo', button: 'Corrige una línea y mira las demás', desc: 'Corrige a mano una línea de una lista y el editor deduce el mismo arreglo para las demás: fechas, nombres, etiquetas en negrita, enlaces. Sin patrones y sin IA. Pruébalo.', lead: 'Corrige una línea a mano. El editor deduce qué hiciste, busca las demás líneas que lo necesitan y te enseña los cambios antes de hacerlos. Sin escribir patrones y sin IA.' },
+		examples: {
+			en: [
+				['Dates', '# Trips\n- 03/14/2025 Flight to Lisbon\n- 04/02/2025 Train to Porto\n- 04/19/2025 Back home\n- 06/27/2025 Lake weekend\n- No date yet: Kyoto\n- 09/05/2025 Conference\n- 11/30/2025 Family dinner', 2, '- 2025-03-14 Flight to Lisbon'],
+				['Films', '# Watched\n- Alien (1979) - Ridley Scott\n- Paprika (2006) - Satoshi Kon\n- Something with Noor, ask her\n- Portrait of a Lady on Fire (2019) - Céline Sciamma\n- Roma (2018) - Alfonso Cuarón', 2, '- Ridley Scott, *Alien* (1979)'],
+				['Bold labels', '# Project\n- Budget: 1,200 for the first phase\n- Deadline: end of March\n- Call the printer\n- Owner: Priya\n- Next step: a sample on thicker paper', 2, '- **Budget:** 1,200 for the first phase'],
+				['Links', '# To read\n- Tidal power - https://example.org/tidal\n- A history of maps - https://example.org/maps\n- Ask Noor for the third one\n- Sourdough basics - https://example.org/bread\n- Night trains - https://example.org/trains', 2, '- [Tidal power](https://example.org/tidal)'],
+			],
+			es: [
+				['Fechas', '# Viajes\n- 14/03/2025 Vuelo a Lisboa\n- 02/04/2025 Tren a Oporto\n- 19/04/2025 Vuelta a casa\n- 27/06/2025 Fin de semana en el lago\n- Sin fecha: Kioto\n- 05/09/2025 Congreso\n- 30/11/2025 Cena familiar', 2, '- 2025-03-14 Vuelo a Lisboa'],
+				['Películas', '# Vistas\n- Alien (1979) - Ridley Scott\n- Paprika (2006) - Satoshi Kon\n- Una con Noor, preguntarle\n- Retrato de una mujer en llamas (2019) - Céline Sciamma\n- Roma (2018) - Alfonso Cuarón', 2, '- Ridley Scott, *Alien* (1979)'],
+				['Etiquetas en negrita', '# Proyecto\n- Presupuesto: 1.200 para la primera fase\n- Entrega: finales de marzo\n- Llamar a la imprenta\n- Responsable: Priya\n- Siguiente paso: una prueba en papel más grueso', 2, '- **Presupuesto:** 1.200 para la primera fase'],
+				['Enlaces', '# Para leer\n- Energía de las mareas - https://example.org/mareas\n- Historia de los mapas - https://example.org/mapas\n- Preguntar a Noor por el tercero\n- Pan de masa madre - https://example.org/pan\n- Trenes nocturnos - https://example.org/trenes', 2, '- [Energía de las mareas](https://example.org/mareas)'],
+			],
+		},
+		custom: (l, lang, d) => {
+			const es = lang === 'es';
+			const list = d.examples[lang];
+			const status = es
+				? { start: 'Corrige la línea marcada: déjala como «{want}».', label: 'Lo ha deducido. Pulsa la etiqueta para ver los cambios.', preview: 'Todavía no ha cambiado nada. Pulsa un cambio para dejarlo fuera; «Aplicar» (o Enter) hace el resto.', done: 'Hecho: {count} líneas corregidas y tú escribiste una. Un solo «Deshacer» lo devuelve todo.', undone: 'Deshecho. El texto está como antes.', quiet: 'Ninguna otra línea necesita ese mismo arreglo, así que no te molesta. Prueba con otra corrección.' }
+				: { start: 'Correct the marked line so it reads “{want}”.', label: 'It worked out what you did. Press the label to see the changes.', preview: 'Nothing has changed yet. Click a change to leave it out; Apply (or Enter) makes the rest.', done: 'Done: {count} lines corrected, and you typed one. A single undo takes it all back.', undone: 'Undone. The text is as it was.', quiet: 'No other line needs that same fix, so it stays out of your way. Try another correction.' };
+			const data = Object.entries(status).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
+			const json = JSON.stringify(list.map(([, text, line, want]) => ({ text, line, want }))).replace(/</g, '\\u003c');
+			return `<div class="demo fix"><div class="ctl" role="group" aria-label="${es ? 'Ejemplos' : 'Examples'}">${list.map(([name], i) => `<button type="button" class="chip" data-example="${i}" aria-pressed="${i === 0}">${esc(name)}</button>`).join('')}</div>`
+				+ `<p id="status" class="fx-status" role="status"${data}></p>`
+				+ `<p class="fx-actions"><button type="button" id="show" class="btn">${es ? 'Escríbelo por mí' : 'Type it for me'}</button> <button type="button" id="again" class="btn alt">${es ? 'Empezar de nuevo' : 'Start again'}</button> <button type="button" id="undo" class="btn alt" hidden>${es ? 'Deshacer' : 'Undo'}</button></p>`
+				+ `<span id="inl" class="sr">${es ? 'Nota de ejemplo, puedes escribir en ella' : 'Sample note, you can type in it'}</span><div id="in" class="fx-note"></div>`
+				+ `<script type="application/json" id="examples">${json}</script></div>\n`
+				+ `<p class="hint">${es ? 'También puedes borrar la nota y pegar una lista tuya. Con una sola corrección no siempre acierta con todas las líneas: por eso enseña los cambios antes. Si se queda corto, corrige una segunda línea y afina.' : 'You can also clear the note and paste a list of your own. One correction is not always enough to get every line right, which is why you see the changes first. If it falls short, correct a second line and it narrows down.'}</p>\n`;
+		},
+	},
 	'folder-counts': {
 		en: { title: 'Folder Counts: live demo', desc: 'List a few file paths and see how Folder Counts adds up notes, files or size for every folder, with subfolders included or not, and excluded folders left out.', lead: 'Edit the file list (one path per line, optional size in bytes) and watch the number beside each folder change.' },
 		es: { title: 'Folder Counts: demo en vivo', desc: 'Escribe unas rutas de archivos y mira cómo Folder Counts suma notas, archivos o tamaño de cada carpeta, con o sin subcarpetas y dejando fuera las carpetas excluidas.', lead: 'Edita la lista de archivos (una ruta por línea, tamaño en bytes opcional) y mira cambiar el número junto a cada carpeta.' },
@@ -99,8 +138,8 @@ export const DEMOS = {
 	},
 };
 
-export function hasDemo(slug) {
-	return Object.prototype.hasOwnProperty.call(DEMOS, slug);
+export function hasDemo(slug) { // slug of a product
+	return demosOf(slug).length > 0;
 }
 
 export function renderDemo(slug, prod, lang = 'en') {
@@ -110,7 +149,7 @@ export function renderDemo(slug, prod, lang = 'en') {
 	const url = demoUrl(slug, lang);
 	const other = demoUrl(slug, lang === 'es' ? 'en' : 'es');
 	const base = lang === 'es' ? `${SITE}/catalog/es/` : `${SITE}/catalog/`;
-	const prodUrl = `${base}${slug}/`;
+	const prodUrl = `${base}${productOf(slug)}/`;
 	const text = d[lang];
 	const image = `${SITE}/catalog/og-default.png`;
 	const jsonld = [
