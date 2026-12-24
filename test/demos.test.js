@@ -49,6 +49,7 @@ test('pages: both languages, every id the script needs, no Pro or prices', () =>
 			for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${slug} ${lang}: #${id}`);
 			if (!DEMOS[slug].product) assert.match(h, /id="(out|tree)"/);
 			assert.match(h, /hreflang="(en|es)"/);
+			assert.match(h, lang === 'es' ? /<a [^>]*hreflang="en"[^>]*>English<\/a>/ : /<a [^>]*hreflang="es"[^>]*>Español<\/a>/, 'the link to the other language is written in that language');
 			assert.doesNotMatch(h, /\bpro\b|pricing|\$\s?\d+\s*(USD|\/)|claude\.ai/i);
 			const title = /<title>([^<]+)<\/title>/.exec(h)[1];
 			assert.ok(title.length <= 70, title);

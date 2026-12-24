@@ -358,7 +358,7 @@ export function head({ title, description, canonical, image, jsonld, lang = 'en'
 		? [{ lang, url: canonical }, ...alts].map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${a.url}">`).join('\n') +
 			`\n<link rel="alternate" hreflang="x-default" href="${[{ lang, url: canonical }, ...alts].find((a) => a.lang === 'en').url}">\n`
 		: '';
-	const other = alts[0] ? `<a href="${alts[0].url.replace(SITE, '')}" hreflang="${alts[0].lang}" lang="${alts[0].lang}">${esc(T[alts[0].lang].otherLang)}</a>` : '';
+	const other = alts[0] ? `<a href="${alts[0].url.replace(SITE, '')}" hreflang="${alts[0].lang}" lang="${alts[0].lang}">${esc(t.otherLang)}</a>` : '';
 	return `<!doctype html>
 <html lang="${t.htmlLang}">
 <head>
