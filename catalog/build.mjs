@@ -16,6 +16,8 @@ import { pluginFacts, renderAlternative, renderAlternativesIndex } from './alter
 import { wpFacts, wpApi, renderWpAlternative } from './wp-alternatives.mjs';
 import { taskFacts, renderTask, renderTasksIndex } from './tasks.mjs';
 import { DEMOS, hasDemo, demosOf, renderDemo, demoPath, demoUrl } from './demos.mjs';
+import { renderRecipes, recipesPath, pngSize } from './recipes.mjs';
+import { RECIPES } from './recipes/recipes.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SITE = 'https://perezamadorluisenrique-gif.github.io';
@@ -545,6 +547,7 @@ export function renderIndex(prods, lang = 'en') {
 	let h = head({ title, description, canonical: url, image: `${SITE}/catalog/og-default.png`, jsonld, lang, alts });
 	h += `<h1>${t.indexH1}</h1>
 <p class="lead">${t.indexLead(prods.length)}</p>
+<p><a href="${recipesPath(lang)}">${lang === 'es' ? 'Recetas de Bases para Obsidian: elige y copia' : 'Obsidian Bases recipes: pick one and copy'}</a></p>
 <p><label class="filter">${t.filter} <input id="q" type="search" placeholder="${t.filterPh}" autocomplete="off"></label></p>
 `;
 	for (const cat of ['Obsidian plugins', 'WordPress plugins', 'Developer tools', 'Web apps']) {
@@ -770,6 +773,21 @@ export async function build({ out, local, products, directory, dirList, stats, a
 			}
 		}
 	}
+	// Bases recipes: one page per language, the script they run and the pictures of what Obsidian drew.
+	const recipeDir = path.join(path.dirname(root), recipesPath('en'));
+	fs.mkdirSync(path.join(recipeDir, 'img'), { recursive: true });
+	for (const f of ['recipes.js', 'page.js']) fs.copyFileSync(path.join(HERE, 'recipes', f), path.join(recipeDir, f));
+	const sizes = {};
+	for (const r of RECIPES) {
+		const file = path.join(HERE, 'recipes', 'img', `${r.id}.png`);
+		sizes[r.id] = pngSize(fs.readFileSync(file));
+		fs.copyFileSync(file, path.join(recipeDir, 'img', `${r.id}.png`));
+	}
+	for (const lang of ['en', 'es']) {
+		const dest = path.join(path.dirname(root), recipesPath(lang));
+		fs.mkdirSync(dest, { recursive: true });
+		fs.writeFileSync(path.join(dest, 'index.html'), renderRecipes(lang, sizes, loaded.some((x) => x.slug === 'dataview-to-bases'), date));
+	}
 	fs.mkdirSync(path.join(root, 'es'), { recursive: true });
 	fs.writeFileSync(path.join(root, 'index.html'), renderIndex(loaded));
 	fs.writeFileSync(path.join(root, 'es', 'index.html'), renderIndex(loaded, 'es'));
@@ -803,7 +821,7 @@ export async function build({ out, local, products, directory, dirList, stats, a
 			}
 		}
 	}
-	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, ...proUrls(), `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`, `${SITE}/plugin-inspector/author/`];
+	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, `${SITE}${recipesPath('en')}`, `${SITE}${recipesPath('es')}`, ...proUrls(), `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`, `${SITE}/plugin-inspector/author/`];
 	tagProPages(out);
 	fs.writeFileSync(path.join(out, 'sitemap.xml'), renderSitemap(urls, date));
 	fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

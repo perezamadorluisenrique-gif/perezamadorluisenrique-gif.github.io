@@ -70,7 +70,7 @@ test('a full offline build writes valid pages, sitemap and robots', async () => 
   assert.match(fs.readFileSync(path.join(out, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/perezamadorluisenrique-gif\.github\.io\/sitemap\.xml/);
   const v = validate(out);
   assert.deepStrictEqual(v.errors, []);
-  assert.strictEqual(v.pages, 4);
+  assert.strictEqual(v.pages, 6); // product and index in two languages, plus the Bases recipes in both
 });
 
 test('an unpublished optional product is skipped, a missing required one fails the build', async () => {
