@@ -68,6 +68,7 @@
   <h1>Obsidian Plugin Inspector</h1>
   <p class="lead">Look up any Obsidian community plugin to see its downloads, rank, version history and similar plugins, with a release health check. Paste a GitHub repository to check a plugin before you submit it.</p>
   <p class="lead">Relying on a plugin that has stopped releasing? Read <a href="/plugin-inspector/abandoned/">how to tell if an Obsidian plugin is abandoned</a> and check all your plugins at once.</p>
+  <p class="lead">Plugin author? See <a href="/plugin-inspector/author/">all your plugins on one page</a>.</p>
 
   <form class="search" id="form" role="search" autocomplete="off">
     <label for="q" class="sr">Plugin name, id or GitHub repository</label>
@@ -204,7 +205,7 @@
     var link = 'https://obsidian.md/plugins?id=' + encodeURIComponent(p.id);
     var card = el('section', { class: 'card' }, [
       el('h2', { text: p.name }),
-      el('p', { class: 'by' }, ['by ' + p.author + ' · ', el('code', { text: p.id }), ' · ', el('a', { href: 'https://github.com/' + p.repo, text: p.repo })]),
+      el('p', { class: 'by' }, ['by ', el('a', { href: '/plugin-inspector/author/?a=' + encodeURIComponent(I.ownerOf(p)), title: 'All plugins from this GitHub account', text: p.author }), ' · ', el('code', { text: p.id }), ' · ', el('a', { href: 'https://github.com/' + p.repo, text: p.repo })]),
       el('p', { text: p.description }),
       el('div', { class: 'tiles' }, [
         tile(I.formatNumber(s.downloads), 'downloads'),

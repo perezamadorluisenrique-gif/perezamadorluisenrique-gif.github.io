@@ -138,6 +138,7 @@ jobs:
               && curl -fsS "$base/plugin-inspector/p/dataview/" | grep -q "Dataview" \
               && curl -fsS "$base/plugin-inspector/p/sitemap.xml" | grep -q "/plugin-inspector/p/dataview/" \
               && curl -fsS "$base/plugin-inspector/badge/" | grep -q "Add the Plugin Inspector badge" \
+              && curl -fsS "$base/plugin-inspector/author/" | grep -q "Your Obsidian plugins on one page" \
               && curl -fsS "$base/plugin-inspector/abandoned/" | grep -q "How to tell if an Obsidian plugin is abandoned" \
               && curl -fsS "$base/plugin-inspector/es/abandonados/" | grep -q "Cómo saber si un plugin de Obsidian" \
               && curl -fsS "$base/plugin-inspector/state-2026/" | grep -q "State of Obsidian plugins" \

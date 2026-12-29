@@ -374,6 +374,87 @@
     });
   }
 
+  // ---- Author panel (author/): every plugin published from one GitHub account, facts only. ----
+
+  function ownerOf(p) {
+    return String((p && p.repo) || '').split('/')[0];
+  }
+
+  // Map lower-case GitHub account -> {login, plugins, downloads, rank} (rank by total downloads of the account).
+  function accounts(plugins, stats) {
+    var m = new Map();
+    plugins.forEach(function (p) {
+      var login = ownerOf(p);
+      if (!login) return;
+      var key = login.toLowerCase();
+      var a = m.get(key);
+      if (!a) m.set(key, a = { login: login, plugins: [], downloads: 0, rank: 0 });
+      a.plugins.push(p);
+      a.downloads += (stats[p.id] && stats[p.id].downloads) || 0;
+    });
+    Array.from(m.values()).sort(function (a, b) { return b.downloads - a.downloads; }).forEach(function (a, i) { a.rank = i + 1; });
+    return m;
+  }
+
+  // Accounts a query can mean: the GitHub user name (or github.com/user), else the author name shown in the
+  // directory, exact matches before partial ones. Most downloaded first.
+  function findAccounts(query, all, limit) {
+    var q = String(query || '').trim().toLowerCase().replace(/^@/, '').replace(/^(https?:\/\/)?(www\.)?github\.com\//, '').split(/[/?#]/)[0];
+    if (!q) return [];
+    if (all.has(q)) return [all.get(q)];
+    var exact = [], partial = [];
+    all.forEach(function (a, key) {
+      var authors = a.plugins.map(function (p) { return String(p.author || '').toLowerCase(); });
+      if (authors.indexOf(q) >= 0) exact.push(a);
+      else if (q.length > 2 && (key.indexOf(q) >= 0 || authors.some(function (n) { return n.indexOf(q) >= 0; }))) partial.push(a);
+    });
+    return (exact.length ? exact : partial).sort(function (a, b) { return b.downloads - a.downloads; }).slice(0, limit || undefined);
+  }
+
+  // Other accounts whose plugins carry one of this account's author names (personal account plus organisation).
+  function relatedAccounts(account, all) {
+    var names = new Set(account.plugins.map(function (p) { return String(p.author || '').trim().toLowerCase(); }).filter(Boolean));
+    var out = [];
+    all.forEach(function (a) {
+      if (a !== account && a.plugins.some(function (p) { return names.has(String(p.author || '').trim().toLowerCase()); })) out.push(a);
+    });
+    return out.sort(function (a, b) { return b.downloads - a.downloads; });
+  }
+
+  // Date of the newest release in the stats file: the data is at least that recent.
+  function dataDate(stats) {
+    var max = 0;
+    Object.keys(stats).forEach(function (id) { if (stats[id].updated > max) max = stats[id].updated; });
+    return isoDay(max);
+  }
+
+  // What the panel states about an account: totals and one row per plugin, most downloaded first.
+  function accountFacts(account, stats, rk, now) {
+    var rows = account.plugins.map(function (p) {
+      var st = stats[p.id] || {};
+      var vs = versionsOf(st);
+      var age = releaseAge(p.id, stats, now);
+      return {
+        id: p.id, name: p.name, repo: p.repo, downloads: st.downloads || 0, rank: rk.get(p.id) || 0,
+        latest: vs.length ? vs[vs.length - 1].version : '', lastRelease: age.lastRelease, days: age.days,
+      };
+    });
+    rows.sort(function (a, b) { return b.downloads - a.downloads || a.name.localeCompare(b.name); });
+    return {
+      login: account.login, rows: rows, downloads: account.downloads, rank: account.rank,
+      recent: rows.filter(function (r) { return r.days !== null && r.days <= FRESH_DAYS; }).length,
+      stale: rows.filter(function (r) { return r.days !== null && r.days >= STALE_DAYS; }).length,
+    };
+  }
+
+  // A Markdown table of the account's plugins, for a profile README. Plugin names are other people's text.
+  function accountMarkdown(f, asOf, link) {
+    var cell = function (t) { return String(t).replace(/\s+/g, ' ').replace(/[\\`*_\[\]<>|]/g, '\\$&'); };
+    return ['| Plugin | Downloads | Latest version |', '| --- | ---: | --- |'].concat(f.rows.map(function (r) {
+      return '| [' + cell(r.name) + '](https://obsidian.md/plugins?id=' + encodeURIComponent(r.id) + ') | ' + formatNumber(r.downloads) + ' | ' + cell(r.latest) + ' |';
+    })).concat(asOf ? ['', 'Downloads (updates included) as of ' + asOf + (link ? ' · [current figures](' + link + ')' : '')] : []).join('\n') + '\n';
+  }
+
   // "3 days ago", "5 months ago" from a ms timestamp.
   function ago(ms, now) {
     var s = Math.max(0, ((now || Date.now()) - ms) / 1000);
@@ -391,6 +472,7 @@
     tokens: tokens, similar: similar, search: search, checkManifest: checkManifest, checkRepo: checkRepo,
     isoDay: isoDay, topPlugins: topPlugins, clipText: clipText, pageFacts: pageFacts, pageMeta: pageMeta, pageJsonLd: pageJsonLd,
     STALE_DAYS: STALE_DAYS, FRESH_DAYS: FRESH_DAYS, releaseAge: releaseAge, staleList: staleList, maintainedAlternatives: maintainedAlternatives, parsePluginList: parsePluginList, checkList: checkList,
+    ownerOf: ownerOf, accounts: accounts, findAccounts: findAccounts, accountFacts: accountFacts, relatedAccounts: relatedAccounts, dataDate: dataDate, accountMarkdown: accountMarkdown,
     summary: summary, badgeMarkdown: badgeMarkdown, healthBadgeUrl: healthBadgeUrl, healthBadgeMarkdown: healthBadgeMarkdown, healthBadgeHtml: healthBadgeHtml, formatNumber: formatNumber, ago: ago,
   };
 });
