@@ -821,7 +821,7 @@ export async function build({ out, local, products, directory, dirList, stats, a
 			}
 		}
 	}
-	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, `${SITE}${recipesPath('en')}`, `${SITE}${recipesPath('es')}`, ...proUrls(), `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`];
+	const urls = [`${SITE}/`, `${SITE}/catalog/`, `${SITE}/catalog/es/`, ...loaded.flatMap((p) => [`${SITE}/catalog/${p.slug}/`, `${SITE}/catalog/es/${p.slug}/`]), ...altUrls, ...taskUrls, ...demoUrls, `${SITE}${recipesPath('en')}`, `${SITE}${recipesPath('es')}`, ...proUrls(), `${SITE}/plugin-inspector/`, `${SITE}/plugin-inspector/badge/`, `${SITE}/plugin-inspector/author/`];
 	tagProPages(out);
 	fs.writeFileSync(path.join(out, 'sitemap.xml'), renderSitemap(urls, date));
 	fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

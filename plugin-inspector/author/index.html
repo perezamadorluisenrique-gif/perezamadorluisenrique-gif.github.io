@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obsidian plugin author panel: all your plugins on one page</title>
+  <meta name="description" content="Enter a GitHub user name to see every Obsidian community plugin published from that account: total downloads, rank, last release and a Markdown table for your profile.">
+  <link rel="canonical" href="https://perezamadorluisenrique-gif.github.io/plugin-inspector/author/">
+  <meta name="theme-color" content="#1f2937">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='%23a78bfa' stroke-width='3'/%3E%3Cpath d='M19 19 L26 26' stroke='%23a78bfa' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f7f7f5; --card: #ffffff; --text: #1f2937; --muted: #4b5563; --line: #e5e7eb; --link: #1d4ed8;
+      --accent: #6d28d9; --accent-soft: #ede9fe; --pass: #047857; --warn: #b45309; --fail: #b91c1c; --bar: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #111827; --card: #1f2937; --text: #f3f4f6; --muted: #d1d5db; --line: #374151; --link: #93c5fd;
+        --accent: #c4b5fd; --accent-soft: #2e1065; --pass: #34d399; --warn: #fbbf24; --fail: #f87171; --bar: #a78bfa; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 6px; }
+    .lead { color: var(--muted); margin: 0 0 20px; }
+    a { color: var(--link); }
+    .search { position: relative; }
+    .search input { width: 100%; font: inherit; font-size: 1.05rem; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
+    .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .hint { color: var(--muted); font-size: 0.9rem; margin: 6px 2px 0; }
+    .hint button { font: inherit; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
+    [role="listbox"] { position: absolute; z-index: 5; left: 0; right: 0; top: 52px; margin: 0; padding: 4px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+    [role="option"] { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+    [role="option"][aria-selected="true"], [role="option"]:hover { background: var(--accent-soft); }
+    [role="option"] small { color: var(--muted); white-space: nowrap; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 20px; }
+    .card h2 { font-size: 1.35rem; margin: 0; overflow-wrap: anywhere; }
+    .card h3, .card h2#same-author { font-size: 1rem; margin: 0 0 10px; }
+    .by { color: var(--muted); margin: 2px 0 8px; font-size: 0.95rem; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0 4px; }
+    .tile { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .tile b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .tile span { color: var(--muted); font-size: 0.85rem; }
+    .chart { width: 100%; height: auto; display: block; }
+    .chart text { fill: var(--muted); }
+    .chart rect { fill: var(--bar); }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+    .checks .ic { font-weight: 700; text-align: center; }
+    .pass .ic { color: var(--pass); } .warn .ic { color: var(--warn); } .fail .ic { color: var(--fail); }
+    .checks small { display: block; color: var(--muted); }
+    .score { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 12px; font-size: 0.95rem; }
+    .score .pass { color: var(--pass); } .score .warn { color: var(--warn); } .score .fail { color: var(--fail); }
+    .similar { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .similar button { width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+    .similar button:hover { border-color: var(--accent); }
+    .similar small { color: var(--muted); grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .actions button, .actions a { font: inherit; font-size: 0.92rem; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; text-decoration: none; }
+    .actions button:hover, .actions a:hover { border-color: var(--accent); }
+    .status { color: var(--muted); margin-top: 20px; }
+    .more { margin: 0 0 10px; padding-left: 1.2em; } .more li { margin-bottom: 4px; }
+    .error { color: var(--fail); }
+    footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    form.row { display: flex; gap: 8px; }
+    form.row input { flex: 1; min-width: 0; }
+    form.row button { font: inherit; padding: 0 18px; border-radius: 12px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); cursor: pointer; }
+    .plugins { list-style: none; padding: 0; margin: 0; }
+    .plugins li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .plugins li:first-child { border-top: 0; padding-top: 0; }
+    .plugins a.name { font-weight: 600; overflow-wrap: anywhere; }
+    .plugins .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .plugins small { color: var(--muted); }
+    .plugins .share { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--bar); }
+    .plugins button.badge { font: inherit; font-size: 0.85rem; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
+    .badgebox { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    @media (max-width: 480px) {
+      .plugins small { grid-column: 1 / -1; }
+      .badgebox { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="hint"><a href="/plugin-inspector/">← Obsidian Plugin Inspector</a></p>
+  <h1>Your Obsidian plugins on one page</h1>
+  <p class="lead">For plugin authors: total downloads, rank and last release of every community plugin published from one GitHub account. Free, no sign-in, nothing to install.</p>
+
+  <form class="search row" id="form" role="search" autocomplete="off">
+    <label for="a" class="sr">GitHub user name or author name</label>
+    <input id="a" name="a" type="search" placeholder="GitHub user name or author name" disabled>
+    <button type="submit">Show</button>
+  </form>
+
+  <p class="status" id="status" role="status">Loading the plugin directory…</p>
+  <div id="out"></div>
+  <p class="sr" id="said" aria-live="polite"></p>
+
+  <footer>
+    <p>Data comes straight from your browser to GitHub: the directory's public <a href="https://github.com/obsidianmd/obsidian-releases">obsidian-releases</a> files. Download counts are the ones Obsidian publishes, refreshed about once a day; they count downloads, not active users. Unofficial; not affiliated with Obsidian.</p>
+    <p>Made by <a href="/">Hidden Problems Lab</a> · <a href="https://github.com/perezamadorluisenrique-gif/perezamadorluisenrique-gif.github.io">Source</a></p>
+  </footer>
+</main>
+<script src="../inspect.js"></script>
+<script src="author.js"></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>
