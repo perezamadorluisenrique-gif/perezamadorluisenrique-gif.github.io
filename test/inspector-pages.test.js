@@ -49,7 +49,7 @@ test('pages are written, escaped, sitemapped and validate', async () => {
   assert.ok(!fs.existsSync(path.join(root, 'Bad_ID')));
   const v = P.validate(out);
   assert.deepStrictEqual(v.errors, []);
-  assert.strictEqual(v.pages, 5);
+  assert.strictEqual(v.pages, 7);
   const evil = fs.readFileSync(path.join(root, 'evil', 'index.html'), 'utf8');
   assert.ok(!evil.includes('<script>alert') && !evil.includes('<img src=x'), 'directory text is escaped');
   const dv = fs.readFileSync(path.join(root, 'dataview', 'index.html'), 'utf8');

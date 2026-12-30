@@ -1,0 +1,22 @@
+.checker{max-width:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.checker .how{margin:0 0 12px;padding-left:1.3em}.checker .btn.alt{background:transparent;color:var(--link);border:1px solid var(--line)}
+.checker .actions{margin:10px 0}.checker h2{margin-bottom:6px}
+.sum{font-size:1.1rem;font-weight:600;margin:14px 0 8px}
+.res{list-style:none;margin:0 0 12px;padding:0}.res li{padding:10px 0;border-top:1px solid var(--line)}
+.res b{margin-right:.4em}.res p{margin:4px 0 0}
+.k{display:inline-block;font-size:.85rem;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid currentColor}
+.k.bad{color:#b42318}.k.mid{color:#8a5a00}.k.q{color:var(--muted)}.k.good{color:#1a7f37}
+@media (prefers-color-scheme:dark){.k.bad{color:#fca5a5}.k.mid{color:#fcd34d}.k.good{color:#86efac}}
+.fail{border-top:1px solid var(--line);padding:16px 0 6px}.fail h3{margin:0}.fail .what{font-size:1.1rem;font-weight:600;margin:2px 0}.fail p{margin:6px 0}
+h3{font-size:1.05rem;margin:18px 0 6px}
+.ba{margin:12px 0}.ba img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.ba-t{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-weight:600;font-size:.92rem;margin-bottom:4px}
+summary{cursor:pointer;color:var(--link);min-height:32px}
+.oklist{columns:2 260px;padding-left:1.1em}.oklist span{color:var(--muted);font-size:.9rem}
+.offer{background:var(--note);border:1px solid var(--line);border-radius:14px;padding:18px}.offer .actions,.wide .actions{margin:12px 0 0}
+.compare.tight tbody th,.compare.tight td{width:auto}
+.mini{padding-left:1.1em}.mini li{margin-bottom:6px}
+.band{border-left:4px solid var(--link);padding:6px 0 6px 12px;margin:18px 0}
+@media (max-width:640px){.compare.tight,.compare.tight tbody,.compare.tight tr,.compare.tight th,.compare.tight td{display:block;width:auto;border:0}.compare.tight thead{position:absolute;clip-path:inset(50%)}
+.compare.tight tr{border-top:1px solid var(--line);padding:8px 0}.compare.tight tbody th,.compare.tight td{padding:2px 8px;background:none}.compare.tight td::before{content:attr(data-l) ": ";color:var(--muted)}.compare.tight td:empty{display:none}}
+.pick{font:inherit;color:var(--link);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 6px 0 0;cursor:pointer;min-height:36px}
