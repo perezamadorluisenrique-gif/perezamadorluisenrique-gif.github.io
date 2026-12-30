@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { head, footFor, esc, SITE } from '../catalog/build.mjs';
 import * as guide from './abandoned.mjs';
 import * as state from './state.mjs';
+import * as broken from './broken.mjs';
 
 const require = createRequire(import.meta.url);
 const I = require('./inspect.js');
@@ -158,6 +159,7 @@ export function generate({ plugins, stats, out, limit = 500, now = Date.now(), d
 	fs.writeFileSync(path.join(root, 'index.html'), renderIndex(top, date));
 	if (guideData) urls.push(...guide.writePages({ out, data: { ...guideData, asOf: date, pageIds: ids } }));
 	if (stateReport) urls.push(...state.writePages({ out, report: stateReport }));
+	urls.push(...broken.writePages({ out }));
 	fs.writeFileSync(path.join(root, 'sitemap.xml'), renderSitemap(urls, date));
 	// robots.txt is written by the catalog build; a second Sitemap line points crawlers at ours.
 	const robots = path.join(out, 'robots.txt');
@@ -204,7 +206,8 @@ export function validate(out, stateReport = null) {
 	const stateFiles = [path.join(out, 'plugin-inspector', 'state-2026', 'index.html'), path.join(out, 'plugin-inspector', 'es', 'estado-2026', 'index.html')];
 	const hasState = stateFiles.some((g) => fs.existsSync(g));
 	if (hasState) errs.push(...state.validate(out, sitemap, stateReport));
-	return { pages: files.length + (guideFiles.some((g) => fs.existsSync(g)) ? 2 : 0) + (hasState ? 2 : 0), errors: errs };
+	errs.push(...broken.validate(out, sitemap));
+	return { pages: files.length + 2 + (guideFiles.some((g) => fs.existsSync(g)) ? 2 : 0) + (hasState ? 2 : 0), errors: errs };
 }
 
 async function main(argv) {

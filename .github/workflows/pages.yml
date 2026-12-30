@@ -141,6 +141,8 @@ jobs:
               && curl -fsS "$base/plugin-inspector/author/" | grep -q "Your Obsidian plugins on one page" \
               && curl -fsS "$base/plugin-inspector/abandoned/" | grep -q "How to tell if an Obsidian plugin is abandoned" \
               && curl -fsS "$base/plugin-inspector/es/abandonados/" | grep -q "Cómo saber si un plugin de Obsidian" \
+              && curl -fsS "$base/plugin-inspector/broken-plugins/" | grep -q "Which plugins break in Obsidian" \
+              && curl -fsS "$base/plugin-inspector/es/plugins-rotos/" | grep -q "plugins se rompen con Obsidian" \
               && curl -fsS "$base/plugin-inspector/state-2026/" | grep -q "State of Obsidian plugins" \
               && curl -fsS "$base/plugin-inspector/es/estado-2026/" | grep -q "Estado de los plugins de Obsidian" \
               && curl -fsS "$base/de6a22f9926dac602e2f1265b34de882.txt" | grep -q "de6a22f9926dac602e2f1265b34de882" \
