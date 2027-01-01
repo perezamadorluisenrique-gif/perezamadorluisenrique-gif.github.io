@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix one line, and the rest follow: live demo</title>
+<meta name="description" content="Correct one line of a list by hand and the editor works out the same fix for the others: dates, names, bold labels, links. No patterns to write and no AI. Try it here.">
+<link rel="canonical" href="https://perezamadorluisenrique-gif.github.io/catalog/text-format/same-fix/">
+<link rel="alternate" hreflang="en" href="https://perezamadorluisenrique-gif.github.io/catalog/text-format/same-fix/">
+<link rel="alternate" hreflang="es" href="https://perezamadorluisenrique-gif.github.io/catalog/es/text-format/same-fix/">
+<link rel="alternate" hreflang="x-default" href="https://perezamadorluisenrique-gif.github.io/catalog/text-format/same-fix/">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hidden Problems Lab">
+<meta property="og:title" content="Fix one line, and the rest follow: live demo">
+<meta property="og:description" content="Correct one line of a list by hand and the editor works out the same fix for the others: dates, names, bold labels, links. No patterns to write and no AI. Try it here.">
+<meta property="og:url" content="https://perezamadorluisenrique-gif.github.io/catalog/text-format/same-fix/">
+<meta property="og:image" content="https://perezamadorluisenrique-gif.github.io/catalog/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2937'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Cpath d='M22 22 L27 27' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/catalog/catalog.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Fix one line, and the rest follow: live demo","description":"Correct one line of a list by hand and the editor works out the same fix for the others: dates, names, bold labels, links. No patterns to write and no AI. Try it here.","url":"https://perezamadorluisenrique-gif.github.io/catalog/text-format/same-fix/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isBasedOn":"https://github.com/perezamadorluisenrique-gif/text-format","author":{"@type":"Organization","name":"Hidden Problems Lab","url":"https://perezamadorluisenrique-gif.github.io/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Catalog","item":"https://perezamadorluisenrique-gif.github.io/catalog/"},{"@type":"ListItem","position":2,"name":"Text Case and Cleanup","item":"https://perezamadorluisenrique-gif.github.io/catalog/text-format/"},{"@type":"ListItem","position":3,"name":"Try it in your browser","item":"https://perezamadorluisenrique-gif.github.io/catalog/text-format/same-fix/"}]}]</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Hidden Problems Lab</a><nav aria-label="Main"><a href="/catalog/">Catalog</a><a href="/plugin-inspector/">Plugin Inspector</a><a href="/catalog/es/text-format/same-fix/" hreflang="es" lang="es">Español</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://perezamadorluisenrique-gif.github.io/catalog/">Catalog</a> <span aria-hidden="true">/</span> <a href="https://perezamadorluisenrique-gif.github.io/catalog/text-format/">Text Case and Cleanup</a></nav>
+<p class="eyebrow">Try it in your browser</p>
+<h1>Fix one line, and the rest follow</h1>
+<p class="lead">Correct one line by hand. The editor works out what you did, finds the other lines that need it, and shows you the changes before making them. No patterns to write, no AI.</p>
+<p class="actions"><a class="btn" href="https://community.obsidian.md/plugins/text-format" rel="noopener">Install it in Obsidian</a> <a class="btn alt" href="https://perezamadorluisenrique-gif.github.io/catalog/text-format/">About this plugin</a></p>
+<div class="demo fix"><div class="ctl" role="group" aria-label="Examples"><button type="button" class="chip" data-example="0" aria-pressed="true">Dates</button><button type="button" class="chip" data-example="1" aria-pressed="false">Films</button><button type="button" class="chip" data-example="2" aria-pressed="false">Bold labels</button><button type="button" class="chip" data-example="3" aria-pressed="false">Links</button></div><p id="status" class="fx-status" role="status" data-start="Correct the marked line so it reads “{want}”." data-label="It worked out what you did. Press the label to see the changes." data-preview="Nothing has changed yet. Click a change to leave it out; Apply (or Enter) makes the rest." data-done="Done: you corrected one and {count} more changed by themselves. Undo takes them all back at once." data-undone="Undone. Only your own correction stays." data-quiet="It is not sure enough to offer the fix by itself. In Obsidian there is a command to ask anyway:" data-none="It finds no other line of the same shape. Try another correction, or correct a second line like the first." data-own="Your own list. Correct one of its lines by hand."></p><p class="fx-actions"><button type="button" id="show" class="btn">Type it for me</button> <button type="button" id="again" class="btn alt">Start again</button> <button type="button" id="ask" class="btn alt" hidden>Ask anyway</button> <button type="button" id="undo" class="btn alt" hidden>Undo</button></p><span id="inl" class="sr">Sample note, you can type in it</span><div id="in" class="fx-note"></div><script type="application/json" id="examples">[{"text":"# Trips\n- 03/14/2025 Flight to Lisbon\n- 04/02/2025 Train to Porto\n- 04/19/2025 Back home\n- 06/27/2025 Lake weekend\n- No date yet: Kyoto\n- 09/05/2025 Conference\n- 11/30/2025 Family dinner","line":2,"want":"- 2025-03-14 Flight to Lisbon"},{"text":"# Watched\n- Alien (1979) - Ridley Scott\n- Paprika (2006) - Satoshi Kon\n- Something with Noor, ask her\n- Portrait of a Lady on Fire (2019) - Céline Sciamma\n- Roma (2018) - Alfonso Cuarón","line":2,"want":"- Ridley Scott, *Alien* (1979)"},{"text":"# Project\n- Budget: 1,200 for the first phase\n- Deadline: end of March\n- Call the printer\n- Owner: Priya\n- Next step: a sample on thicker paper","line":2,"want":"- **Budget:** 1,200 for the first phase"},{"text":"# To read\n- Tidal power - https://example.org/tidal\n- A history of maps - https://example.org/maps\n- Ask Noor for the third one\n- Sourdough basics - https://example.org/bread\n- Night trains - https://example.org/trains","line":2,"want":"- [Tidal power](https://example.org/tidal)"}]</script></div>
+<p class="hint">You can also clear the note and paste a list of your own: dates, names to turn round, labels, links, things to reorder. One correction is not always enough to get every line right, which is why you see the changes first. If it falls short, correct a second line and it narrows down.</p>
+<p class="note">This runs the plugin’s own code in this page. Nothing you type leaves your browser. The demo shows the core of the plugin; the plugin itself does this inside your notes, as you work.</p>
+<script src="/catalog/demos/same-fix.js" defer></script>
+</main>
+<footer><p>Everything in this catalog is free and open source. Pages are generated from each product's own README and manifest, so they match the latest release.</p><p><a href="/catalog/">All products</a> · <a href="/">Hidden Problems Lab</a></p></footer>
+</body>
+</html>
